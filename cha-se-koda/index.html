@@ -6,17 +6,16 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>茶色コーダー — アルゴリズム学習サイト（レート 400–799）</title>
-<meta name="description" content="AtCoder 茶色（400–799）に必要なアルゴリズムを9分類で整理。各手法を見分け方・デモ・注意点・簡単な例・例題の5点構成で学ぶ。">
 <style>
   :root{
     --bg:#f4f5f6; --surface:#ffffff; --surface2:#eceef0; --ink:#1a1d20; --muted:#4b5563; --line:#c3c9ce;
-    --gray:#804000; --band:#804000; --accent:#92400e; --accent-bg:#fef3c7;
+    --brown:#804000; --band:#804000; --accent:#92400e; --accent-bg:#fef3c7;
     --ok:#166534; --ok-bg:#dcfce7; --ng:#b91c1c; --ng-bg:#fee2e2; --lab-bg:#f8fafc;
     --radius:14px;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#101214; --surface:#1a1d20; --surface2:#23272b; --ink:#eceef0; --muted:#aeb6bd; --line:#454c52;
-      --band:#374151; --accent:#fbbf24; --accent-bg:#451a03;
+      --band:#5c2e00; --accent:#fbbf24; --accent-bg:#451a03;
       --ok:#86efac; --ok-bg:#14532d; --ng:#fca5a5; --ng-bg:#7f1d1d; --lab-bg:#161a1e; }
   }
   *{box-sizing:border-box}
@@ -40,7 +39,7 @@
   .band .format{margin:12px 0 0;font-size:.88rem;line-height:1.7;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 13px}
   .color-nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
   .color-nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
-  .color-nav a.cur{background:var(--gray);border-color:var(--gray);color:#fff}
+  .color-nav a.cur{background:var(--brown);border-color:var(--brown);color:#fff}
   @media(max-width:640px){
     .color-nav{flex-wrap:nowrap;gap:4px}
     .color-nav a{flex:1;justify-content:center;padding:6px 2px;font-size:.85rem}
@@ -48,7 +47,7 @@
   }
 
   /* 手法一覧（分類ごと） */
-  h2.sec{font-size:1.25rem;line-height:1.45;margin:30px 0 4px;padding-bottom:7px;border-bottom:3px solid var(--gray)}
+  h2.sec{font-size:1.25rem;line-height:1.45;margin:30px 0 4px;padding-bottom:7px;border-bottom:3px solid var(--brown)}
   .cat{margin-top:18px}
   .cat-head{display:flex;align-items:baseline;gap:9px;margin:0 0 8px}
   .cat-head .cat-no{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:900;letter-spacing:.06em;color:var(--muted)}
@@ -57,7 +56,7 @@
   .toc{display:grid;gap:8px}
   .toc a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px}
   .toc a:active{background:var(--surface2)}
-  .toc .badge{flex:none;width:38px;height:38px;border-radius:10px;background:var(--gray);color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+  .toc .badge{flex:none;width:38px;height:38px;border-radius:10px;background:var(--brown);color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
   .toc .toc-main{flex:1;min-width:0}
   .toc .toc-main b{display:block;font-size:1rem;line-height:1.4}
   .toc .toc-main span{display:block;font-size:.82rem;color:var(--muted);line-height:1.55}
@@ -68,7 +67,7 @@
   section.tech{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;scroll-margin-top:12px}
   @media(max-width:560px){section.tech{padding:18px 14px 14px}}
   .tech-head{display:flex;gap:14px;align-items:flex-start}
-  .tech-no{flex:none;width:52px;height:52px;border-radius:14px;background:var(--gray);color:#fff;font-weight:900;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+  .tech-no{flex:none;width:52px;height:52px;border-radius:14px;background:var(--brown);color:#fff;font-weight:900;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
   @media(max-width:560px){.tech-no{width:44px;height:44px;font-size:1.2rem;border-radius:11px}}
   .tech-head .cat-chip{display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:.04em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 10px;margin-bottom:4px}
   .tech-head h2{font-size:1.32rem;line-height:1.4;margin:0}
@@ -114,7 +113,7 @@
   .bar-row{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
   @media(max-width:480px){.bar-row{grid-template-columns:64px 1fr 76px;font-size:.78rem}}
   .bar-track{background:var(--surface2);border-radius:999px;height:20px;overflow:hidden}
-  .bar-fill{height:100%;background:var(--gray);border-radius:999px}
+  .bar-fill{height:100%;background:var(--brown);border-radius:999px}
   .bar-fill.ok{background:var(--ok)}
   .bar-fill.ng{background:var(--ng)}
   .board{display:grid;gap:5px;width:min(100%,232px)}
@@ -141,602 +140,1632 @@
   .tech-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
   .tech-nav a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--lab-bg);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:700}
   .tech-nav a.next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .next-color{display:flex;gap:12px;align-items:center;background:#804000;color:#fff;border-radius:var(--radius);padding:16px 18px;margin-top:34px;flex-wrap:wrap}
+  .next-color{display:flex;gap:12px;align-items:center;background:#006400;color:#fff;border-radius:var(--radius);padding:16px 18px;margin-top:34px;flex-wrap:wrap}
   .next-color p{margin:0;flex:1;min-width:220px;font-size:.95rem;line-height:1.7}
   .next-color a{color:#fff;font-weight:900}
   footer{margin-top:36px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px;line-height:1.7}
   @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+  .table-wrap{overflow-x:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="band"><div class="band-inner">
+
+  <header class="band">
+    <div class="band-inner">
       <h1>茶色コーダー（レート 400–799）</h1>
-      <p class="lead">この色でできるようになるのは、ABCのC・D問題で「全探索では間に合わない」と気づき、二分探索・累積和の応用・BFS・簡単なDPに置き換えること。手法は全部で17つ。</p>
+      <p class="lead">この色でできるようになるのは、制約を見て「全部試せる範囲」を自分で判断し、ABCのC・D問題を探索・二分探索・DPの入口・グラフ探索の型で解くこと。手法は全部で20つ。</p>
       <p class="format">各手法は同じ5点構成：<b>1 見分け方 → 2 触って理解 → 3 実装の注意点 → 4 簡単な例 → 5 例題</b></p>
-  </div></header>
-  <nav class="color-nav" aria-label="色のページ">
-      <a href="../zerokararetudokodahenoxue-xi-ji-hua/">全体像</a>
-      <a href="../hui-se-koda/">灰</a>
-      <a class="cur" href="../cha-se-koda/">茶</a>
-      <a href="../lu-se-koda/">緑</a>
-      <a href="../shui-se-koda/">水</a>
-      <a href="../qing-se-koda/">青</a>
-      <a href="../huang-se-koda/">黄</a>
-      <a href="../cheng-se-koda/">橙</a>
-      <a href="../chi-se-koda/">赤</a>
-      </nav>
-  <h2 class="sec" id="map">手法一覧（9分類）</h2>
-  <div class="cat">
+      <noscript><p class="format">JavaScriptが無効なため「触って理解」のデモは動かない。他の4点はそのまま読める。</p></noscript>
+    </div>
+  </header>
+
+  <nav class="color-nav" aria-label="色ページ移動">
+    <a href="../zerokararetudokodahenoxue-xi-ji-hua/">トップ</a>
+    <a href="../hui-se-koda/">灰</a>
+    <a class="cur" href="../cha-se-koda/" aria-current="page">茶</a>
+    <a href="../lu-se-koda/">緑</a>
+    <a href="../shui-se-koda/">水</a>
+    <a href="../qing-se-koda/">青</a>
+    <a href="../huang-se-koda/">黄</a>
+    <a href="../cheng-se-koda/">橙</a>
+    <a href="../chi-se-koda/">赤</a>
+  </nav>
+
+  <section id="map">
+    <h2 class="sec">手法一覧（9分類）</h2>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 1</span><b>列挙・探索</b></p>
-      <div class="toc"><a href="#lesson1"><span class="badge">1</span><span class="toc-main"><b>二分探索（答えで二分探索）</b><span>単調性がある答えを、判定問題に変えて絞る</span></span><span class="go">開く →</span></a><a href="#lesson2"><span class="badge">2</span><span class="toc-main"><b>bit全探索</b><span>N≤20程度なら、選ぶ/選ばないの2^N通りを全部試す</span></span><span class="go">開く →</span></a><a href="#lesson3"><span class="badge">3</span><span class="toc-main"><b>順列全探索</b><span>N≤8程度なら、並び順 N! 通りを全部試す</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson1"><span class="badge">1</span><span class="toc-main"><b>bit全探索</b><span>部分集合をビット列で全部試す</span></span><span class="go">開く →</span></a>
+        <a href="#lesson2"><span class="badge">2</span><span class="toc-main"><b>順列全探索</b><span>並び順を全部試す</span></span><span class="go">開く →</span></a>
+        <a href="#lesson3"><span class="badge">3</span><span class="toc-main"><b>二分探索</b><span>単調な境界を半分ずつ絞る</span></span><span class="go">開く →</span></a>
+        <a href="#lesson4"><span class="badge">4</span><span class="toc-main"><b>しゃくとり法</b><span>区間の両端を前にだけ進める</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 2</span><b>貪欲法</b></p>
-      <div class="toc"><a href="#lesson4"><span class="badge">4</span><span class="toc-main"><b>区間スケジューリング・締切貪欲</b><span>終わるのが早い順・締切が早い順に取る</span></span><span class="go">開く →</span></a><a href="#lesson5"><span class="badge">5</span><span class="toc-main"><b>優先度付きキューで貪欲</b><span>「一番大きい/小さいものを繰り返し取る」を高速化</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson5"><span class="badge">5</span><span class="toc-main"><b>区間スケジューリング</b><span>早く終わる区間から選ぶ</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 3</span><b>動的計画法</b></p>
-      <div class="toc"><a href="#lesson6"><span class="badge">6</span><span class="toc-main"><b>漸化式DP（1次元・グリッド）</b><span>答えを小さい部分問題の答えから組み立てる</span></span><span class="go">開く →</span></a><a href="#lesson7"><span class="badge">7</span><span class="toc-main"><b>ナップサックDP入門</b><span>容量を軸に、入れる/入れないを選ぶ</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson6"><span class="badge">6</span><span class="toc-main"><b>DP入門（部分和・ナップサック）</b><span>状態を表にして再利用する</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 4</span><b>グラフ・木</b></p>
-      <div class="toc"><a href="#lesson8"><span class="badge">8</span><span class="toc-main"><b>BFS（幅優先探索）</b><span>重みなしグラフ・グリッドの最短手数</span></span><span class="go">開く →</span></a><a href="#lesson9"><span class="badge">9</span><span class="toc-main"><b>DFS・連結成分</b><span>つながっている塊を数える・塗り分ける</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson7"><span class="badge">7</span><span class="toc-main"><b>隣接リストとグラフの表現</b><span>辺の入力を頂点ごとのリストへ</span></span><span class="go">開く →</span></a>
+        <a href="#lesson8"><span class="badge">8</span><span class="toc-main"><b>BFS（幅優先探索）</b><span>近い順に広げて最少手数を出す</span></span><span class="go">開く →</span></a>
+        <a href="#lesson9"><span class="badge">9</span><span class="toc-main"><b>DFS（深さ優先探索）</b><span>奥まで潜って連結成分を数える</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 5</span><b>データ構造</b></p>
-      <div class="toc"><a href="#lesson10"><span class="badge">10</span><span class="toc-main"><b>Union-Find（素集合データ構造）</b><span>グループの合体と「同じグループか」を高速に</span></span><span class="go">開く →</span></a><a href="#lesson11"><span class="badge">11</span><span class="toc-main"><b>imos法（差分配列）</b><span>区間への一括加算を、端点だけの記録で処理する</span></span><span class="go">開く →</span></a><a href="#lesson12"><span class="badge">12</span><span class="toc-main"><b>座標圧縮</b><span>大きい値の大小関係だけを、小さい添字に写す</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson10"><span class="badge">10</span><span class="toc-main"><b>キューとスタック</b><span>先入れ先出し／後入れ先出し</span></span><span class="go">開く →</span></a>
+        <a href="#lesson11"><span class="badge">11</span><span class="toc-main"><b>いもす法</b><span>区間加算を両端の記録で済ませる</span></span><span class="go">開く →</span></a>
+        <a href="#lesson12"><span class="badge">12</span><span class="toc-main"><b>2次元累積和</b><span>長方形の和を包除で答える</span></span><span class="go">開く →</span></a>
+        <a href="#lesson13"><span class="badge">13</span><span class="toc-main"><b>priority_queue（優先度付きキュー）</b><span>今いちばん大きいものを取り出す</span></span><span class="go">開く →</span></a>
+        <a href="#lesson14"><span class="badge">14</span><span class="toc-main"><b>Union-Find</b><span>グループの合体と同一判定</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 6</span><b>文字列</b></p>
-      <div class="toc"><a href="#lesson13"><span class="badge">13</span><span class="toc-main"><b>ランレングス・部分文字列の数え上げ</b><span>連続する同じ文字の塊として文字列を見る</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc"><div class="none">この色ではまだ出ない（灰色の<a href="../hui-se-koda/#lesson7">文字列走査</a>が前提）</div></div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 7</span><b>数学</b></p>
-      <div class="toc"><a href="#lesson14"><span class="badge">14</span><span class="toc-main"><b>mod演算・繰り返し二乗法</b><span>大きい冪・割り算を mod の世界で計算する</span></span><span class="go">開く →</span></a><a href="#lesson15"><span class="badge">15</span><span class="toc-main"><b>素数判定・篩・約数列挙</b><span>√N までの試し割りと、篩による一括判定</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson15"><span class="badge">15</span><span class="toc-main"><b>素数判定とエラトステネスの篩</b><span>1個は試し割り、範囲は前計算</span></span><span class="go">開く →</span></a>
+        <a href="#lesson16"><span class="badge">16</span><span class="toc-main"><b>GCD / LCM（ユークリッドの互除法）</b><span>余りで最大公約数を求める</span></span><span class="go">開く →</span></a>
+        <a href="#lesson17"><span class="badge">17</span><span class="toc-main"><b>素因数分解</b><span>素数と指数の組に分解する</span></span><span class="go">開く →</span></a>
+        <a href="#lesson18"><span class="badge">18</span><span class="toc-main"><b>約数の列挙</b><span>√Nまでのペアで全部集める</span></span><span class="go">開く →</span></a>
+        <a href="#lesson19"><span class="badge">19</span><span class="toc-main"><b>modの基本演算</b><span>余りを取るタイミングを決める</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 8</span><b>幾何</b></p>
-      <div class="toc"><a href="#lesson16"><span class="badge">16</span><span class="toc-main"><b>外積・ベクトルの符号</b><span>2ベクトルの回転方向を、符号だけで判定する</span></span><span class="go">開く →</span></a></div></div><div class="cat">
+      <div class="toc">
+        <a href="#lesson20"><span class="badge">20</span><span class="toc-main"><b>マンハッタン距離と座標の扱い</b><span>格子の距離と到達判定</span></span><span class="go">開く →</span></a>
+      </div>
+    </div>
+    <div class="cat">
       <p class="cat-head"><span class="cat-no">分類 9</span><b>ヒューリスティクス・乱択</b></p>
-      <div class="toc"><a href="#lesson17"><span class="badge">17</span><span class="toc-main"><b>シミュレーションと周期検出</b><span>状態が繰り返すなら、周期で一気に進める</span></span><span class="go">開く →</span></a></div></div>
+      <div class="toc"><div class="none">この色ではまだ出ない</div></div>
+    </div>
+  </section>
+
+  <!-- 1 bit全探索 -->
   <section class="tech" id="lesson1">
-      <div class="tech-head"><span class="tech-no">1</span><div>
-        <span class="cat-chip">分類1 列挙・探索</span>
-        <h2>二分探索（答えで二分探索）</h2><p class="essence">単調性がある答えを、判定問題に変えて絞る</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「最小の〜を求めよ」「最大でいくつまで可能か」で、答えを大きくすると条件が単調に変わる（できる→できない が一度だけ切り替わる）。</li><li>N が大きく（10⁵〜10⁹）全探索は無理だが、「x で可能か？」の判定は一重ループで書ける。</li><li>ソート済み配列で「K以上が何個」「K以下の最大」を何度も聞かれる（lower_bound）。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>長さ L のロープを K 本切り出すとき、L の最大値を求めよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d1" tabindex="0" aria-label="二分探索（答えで二分探索）のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>不変条件を決める：<code>ok</code>=可能な値、<code>ng</code>=不可能な値を持ち、<code>|ok−ng|&gt;1</code> の間だけ中点を試す。初期値の ok/ng が本当に可能/不可能か確認する。</li><li>判定の中で掛け算をすると overflow しやすい。<code>x*k</code> の形は割り算に直すか long long で持つ。</li><li>「最小化」と「最大化」で ok/ng の向きが逆になる。問題ごとにどちらが可能側か書き出してから書く。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>配列 <code>[1,3,4,7,9]</code> で「4以上は2個（7,9）」「7以下は4個」。lower_bound(4)=添字2、upper_bound(7)=添字4。個数は <code>N − lower_bound(K)</code>、区間 [L,R] の個数は <code>upper_bound(R) − lower_bound(L)</code>。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc146/tasks/abc146_c" target="_blank" rel="noopener"><span class="prob">ABC 146 C - Buy an Integer</span><span class="pts">400点</span><span class="why">買える最大の整数を、判定で二分探索する典型。</span></a></li><li><a href="https://atcoder.jp/contests/abc023/tasks/abc023_d" target="_blank" rel="noopener"><span class="prob">ABC 023 D - 射撃王</span><span class="pts">400点</span><span class="why">上限を決め打つと締切順の判定になる。</span></a></li><li><a href="https://atcoder.jp/contests/typical90/tasks/typical90_a" target="_blank" rel="noopener"><span class="prob">典型90 001 - Yokan Party</span><span class="pts">★4</span><span class="why">最小の長さを最大化する二分探索。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#map">手法一覧へ</a><a class="next" href="#lesson2">次の手法 →</a></div>
-    </section><section class="tech" id="lesson2">
-      <div class="tech-head"><span class="tech-no">2</span><div>
-        <span class="cat-chip">分類1 列挙・探索</span>
-        <h2>bit全探索</h2><p class="essence">N≤20程度なら、選ぶ/選ばないの2^N通りを全部試す</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「各品物を入れるか入れないか」「部分集合」の形で、N が 15〜22 程度に抑えられている。</li><li>制約が N≤20 と不自然に小さいのは、2^N=約10⁶ を想定している合図。</li><li>「少なくとも1つは選ぶ」「ちょうどK個選ぶ」など、選び方への条件が付く。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>N≤15 の品物からいくつか選んで、条件を満たす選び方の数を数えよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d2" tabindex="0" aria-label="bit全探索のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li><code>1&lt;&lt;N</code> は N≥31 で溢れる。N が大きいときは <code>1LL&lt;&lt;N</code>。そもそも N≥25 なら bit全探索自体を疑う。</li><li>空集合（mask=0）を数えるかどうかは問題文次第。「少なくとも1つ」なら mask=0 を除外する。</li><li>内側で毎回 O(N) 判定すると 2^N×N。N=20 で約2000万回、まだ許容範囲だが判定を重くしない。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>N=3、値 [1,2,4] の部分集合の和は 0,1,2,3,4,5,6,7 の8通り全部が作れる。mask=101 は 1+4=5。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc128/tasks/abc128_c" target="_blank" rel="noopener"><span class="prob">ABC 128 C - Switches</span><span class="pts">300点</span><span class="why">スイッチのon/offをbit全探索する入門。</span></a></li><li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_c" target="_blank" rel="noopener"><span class="prob">ABC 167 C - Skill Up</span><span class="pts">300点</span><span class="why">参考書の選び方を全部試す。</span></a></li><li><a href="https://atcoder.jp/contests/typical90/tasks/typical90_b" target="_blank" rel="noopener"><span class="prob">典型90 002 - Encyclopedia of Parentheses</span><span class="pts">★3</span><span class="why">括弧列をbit全探索で列挙する。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson1">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson3">次の手法 →</a></div>
-    </section><section class="tech" id="lesson3">
-      <div class="tech-head"><span class="tech-no">3</span><div>
-        <span class="cat-chip">分類1 列挙・探索</span>
-        <h2>順列全探索</h2><p class="essence">N≤8程度なら、並び順 N! 通りを全部試す</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「並べ替えて」「順番に訪れて」の形で、N が 8〜10 程度。</li><li>8!=40320、10!=約362万。制約の N がこの範囲なのは順列全探索の合図。</li><li>経路の総距離・隣り合う条件など、順序そのものが答えに効く。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>N≤8 の都市をすべて1回ずつ訪れる最短経路を求めよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d3" tabindex="0" aria-label="順列全探索のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>開始点を固定できるなら固定して (N−1)! に減らす（巡回路など）。</li><li>next_permutation はソート済みから始める。重複要素があると重複順列は自動で飛ばされる。</li><li>N=11 以上は 11!≈4000万で境界。判定が重いなら bitDP（緑）への切り替えを考える。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>3人の並び方は 3!=6通り。隣り合ってはいけないペアがある問題は、6通り全部を生成して条件チェックするのが最速で確実。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc145/tasks/abc145_c" target="_blank" rel="noopener"><span class="prob">ABC 145 C - Average Length</span><span class="pts">300点</span><span class="why">全順列の平均距離。</span></a></li><li><a href="https://atcoder.jp/contests/abc183/tasks/abc183_c" target="_blank" rel="noopener"><span class="prob">ABC 183 C - Travel</span><span class="pts">300点</span><span class="why">順列全探索で経路を数える。</span></a></li><li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_f" target="_blank" rel="noopener"><span class="prob">ABC 167 F - Bracket Sequencing</span><span class="pts">500点</span><span class="why">順列では解けず貪欲になる例。対比として。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson2">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson4">次の手法 →</a></div>
-    </section><section class="tech" id="lesson4">
-      <div class="tech-head"><span class="tech-no">4</span><div>
-        <span class="cat-chip">分類2 貪欲法</span>
-        <h2>区間スケジューリング・締切貪欲</h2><p class="essence">終わるのが早い順・締切が早い順に取る</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「重ならないように最大何個選べるか」「締切までに終わらせる仕事の最大数」。</li><li>各仕事に開始/終了、または締切と所要時間がある。</li><li>選ぶ順序に自由度があり、交換しても損しない構造（交換論法が効く）。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>重ならない区間を最大で何個選べるか</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d4" tabindex="0" aria-label="区間スケジューリング・締切貪欲のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>ソートキーは終了時刻（締切）。開始時刻順は反例がある。</li><li>区間の端点が一致するとき重なるかどうか（[1,3) と [3,5)）は問題文で確認する。</li><li>「最大個数」ではなく「重み付き最大」になると貪欲は崩れてDPになる。重みの有無を見る。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>締切付き仕事：(締切2,時間2),(締切3,時間1),(締切3,時間2)。締切順に試すと、1つ目採用（時刻2）、2つ目採用（時刻3）、3つ目は時刻5&gt;締切3で不採用。答え2個。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc103/tasks/abc103_d" target="_blank" rel="noopener"><span class="prob">ABC 103 D - Islands War</span><span class="pts">400点</span><span class="why">右端が早い順に切る貪欲。</span></a></li><li><a href="https://atcoder.jp/contests/abc131/tasks/abc131_d" target="_blank" rel="noopener"><span class="prob">ABC 131 D - Megalomania</span><span class="pts">400点</span><span class="why">締切順に並べて判定する。</span></a></li><li><a href="https://atcoder.jp/contests/abc230/tasks/abc230_d" target="_blank" rel="noopener"><span class="prob">ABC 230 D - Destroyer Takahashi</span><span class="pts">400点</span><span class="why">区間を右端順に処理する。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson3">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson5">次の手法 →</a></div>
-    </section><section class="tech" id="lesson5">
-      <div class="tech-head"><span class="tech-no">5</span><div>
-        <span class="cat-chip">分類2 貪欲法</span>
-        <h2>優先度付きキューで貪欲</h2><p class="essence">「一番大きい/小さいものを繰り返し取る」を高速化</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>操作を何度も繰り返し、毎回「現在の最大（最小）」を取り出す。</li><li>取り出したものを加工して戻す（半分にする、合体させる等）。</li><li>N, 操作回数 K が 10⁵ 程度で、毎回ソートし直すと間に合わない。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>K回操作する。毎回、最大の要素を半分（切り捨て）に置き換える</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d5" tabindex="0" aria-label="優先度付きキューで貪欲のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>C++ の priority_queue は最大が先頭。最小が欲しければ符号を反転するか greater を使う。</li><li>「取り出して戻す」操作で要素数が変わる場合、キューが空にならないか確認する。</li><li>同じ値の要素を区別する必要があるときは (値, 番号) のペアで持つ。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>[10,1,1] に「最大を1減らす」を2回：10→9→8 で合計10。毎回ソートする O(K N log N) に対して、ヒープなら O((N+K) log N)。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc141/tasks/abc141_d" target="_blank" rel="noopener"><span class="prob">ABC 141 D - Powerful Discount Tickets</span><span class="pts">400点</span><span class="why">最大を半額にする操作の典型。</span></a></li><li><a href="https://atcoder.jp/contests/abc212/tasks/abc212_d" target="_blank" rel="noopener"><span class="prob">ABC 212 D - Querying Multiset</span><span class="pts">400点</span><span class="why">全体への加算と最小値取得の組み合わせ。</span></a></li><li><a href="https://atcoder.jp/contests/abc137/tasks/abc137_d" target="_blank" rel="noopener"><span class="prob">ABC 137 D - Summer Vacation</span><span class="pts">400点</span><span class="why">締切と優先度付きキューの合わせ技。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson4">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson6">次の手法 →</a></div>
-    </section><section class="tech" id="lesson6">
-      <div class="tech-head"><span class="tech-no">6</span><div>
-        <span class="cat-chip">分類3 動的計画法</span>
-        <h2>漸化式DP（1次元・グリッド）</h2><p class="essence">答えを小さい部分問題の答えから組み立てる</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「方法の数を数えよ」「最小コスト」で、選択が積み重なる。</li><li>i 番目までの答えが、i−1, i−2 番目などの答えで書ける。</li><li>全探索だと指数時間になるが、同じ部分問題が何度も現れる。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>階段を1段か2段ずつ登る方法の数を数えよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d6" tabindex="0" aria-label="漸化式DP（1次元・グリッド）のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>dp の定義を言葉で書く（「i まで見たときの〜」）。定義が曖昧だと遷移が書けない。</li><li>初期値 dp[0] の意味を確認する。数え上げでは dp[0]=1 になることが多い。</li><li>答えが大きくなる数え上げは mod を取る。足すたびに mod する。</li><li>グリッドDPでは壁（通れないマス）の dp を 0 にし、遷移元が範囲内か確認する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>グリッドで右と下だけに進む経路数：各マスの方法数 = 上のマス + 左のマス。3×3 なら右下は6通り（=C(4,2)）。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc129/tasks/abc129_c" target="_blank" rel="noopener"><span class="prob">ABC 129 C - Typical Stairs</span><span class="pts">300点</span><span class="why">壊れた段のある階段DP。</span></a></li><li><a href="https://atcoder.jp/contests/dp/tasks/dp_a" target="_blank" rel="noopener"><span class="prob">EDPC A - Frog 1</span><span class="pts">100点</span><span class="why">最小コストの1次元DP入門。</span></a></li><li><a href="https://atcoder.jp/contests/dp/tasks/dp_c" target="_blank" rel="noopener"><span class="prob">EDPC C - Vacation</span><span class="pts">100点</span><span class="why">状態に「昨日何をしたか」を持つDP。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson5">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson7">次の手法 →</a></div>
-    </section><section class="tech" id="lesson7">
-      <div class="tech-head"><span class="tech-no">7</span><div>
-        <span class="cat-chip">分類3 動的計画法</span>
-        <h2>ナップサックDP入門</h2><p class="essence">容量を軸に、入れる/入れないを選ぶ</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>品物に重さと価値があり、容量制限の中で価値を最大化する。</li><li>N と容量 W の積が 10⁶〜10⁷ 程度に収まる制約（N≤100, W≤10⁵ など）。</li><li>「ちょうど作れるか」「部分和が K になるか」も同じ形。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>容量 W 以下で価値の合計を最大化せよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d7" tabindex="0" aria-label="ナップサックDP入門のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>1次元DPでは容量を降順に回す。昇順だと同じ品物を何度も使ってしまう（それが正しい問題もある：個数無制限）。</li><li>dp の初期値は −∞ か 0 か。「ちょうど容量cを使う」定義なら到達不能を −∞ で表す。</li><li>N×W が 10⁸ を超えるなら、価値の総和を軸にするなど軸の取り替えを考える（緑〜水）。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>部分和：[3,1,4] で作れる和は {0,1,3,4,5,7,8}。6は作れない。dp[s]=作れるか の真偽値表で同じ更新をする。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/dp/tasks/dp_d" target="_blank" rel="noopener"><span class="prob">EDPC D - Knapsack 1</span><span class="pts">100点</span><span class="why">ナップサックの標準形。</span></a></li><li><a href="https://atcoder.jp/contests/dp/tasks/dp_e" target="_blank" rel="noopener"><span class="prob">EDPC E - Knapsack 2</span><span class="pts">100点</span><span class="why">価値軸に取り替えるナップサック。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson6">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson8">次の手法 →</a></div>
-    </section><section class="tech" id="lesson8">
-      <div class="tech-head"><span class="tech-no">8</span><div>
-        <span class="cat-chip">分類4 グラフ・木</span>
-        <h2>BFS（幅優先探索）</h2><p class="essence">重みなしグラフ・グリッドの最短手数</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>グリッドで「壁を避けて最短何手か」、グラフで「辺を何本たどるか」。</li><li>すべての移動コストが等しい（1手=1）。</li><li>「到達できるか」だけでなく距離が要る。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>迷路のスタートからゴールまでの最短手数を求めよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d8" tabindex="0" aria-label="BFS（幅優先探索）のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>距離配列は −1 で初期化し、「未訪問」と「距離0」を区別する。</li><li>キューに入れた時点で距離を確定させる（取り出した時点ではない）。二重投入を防ぐ。</li><li>移動コストが 0/1 の場合は 0-1 BFS、一般の重みはダイクストラ（緑）。コストが均一か最初に確認する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>一直線のグラフ 0−1−2−3 で 0 から各頂点の距離は 0,1,2,3。BFS の訪問順がそのまま距離順になる。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc007/tasks/abc007_3" target="_blank" rel="noopener"><span class="prob">ABC 007 C - 幅優先探索</span><span class="pts">300点</span><span class="why">グリッドBFSの定番。</span></a></li><li><a href="https://atcoder.jp/contests/abc204/tasks/abc204_c" target="_blank" rel="noopener"><span class="prob">ABC 204 C - Tour</span><span class="pts">300点</span><span class="why">到達可能性を全始点で調べる。</span></a></li><li><a href="https://atcoder.jp/contests/abc088/tasks/abc088_d" target="_blank" rel="noopener"><span class="prob">ABC 088 D - Grid Repainting</span><span class="pts">400点</span><span class="why">BFS＋塗り替え数の計算。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson7">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson9">次の手法 →</a></div>
-    </section><section class="tech" id="lesson9">
-      <div class="tech-head"><span class="tech-no">9</span><div>
-        <span class="cat-chip">分類4 グラフ・木</span>
-        <h2>DFS・連結成分</h2><p class="essence">つながっている塊を数える・塗り分ける</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「島の数」「連結成分の数」「同じグループに属するか」。</li><li>グリッドの # の塊、友人関係のグループなど、到達可能性だけが問題。</li><li>木の探索（親子関係）も DFS が基本。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q># でつながった島の数を数えよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d9" tabindex="0" aria-label="DFS・連結成分のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>再帰の深さが N=10⁵ になるとスタックオーバーフローし得る。深いグラフでは反復DFSか再帰上限の設定を考える（Python は特に）。</li><li>訪問済みチェックを入れるタイミングを間違えると無限ループになる。入った瞬間に印を付ける。</li><li>斜め方向もつながるとみなすかどうかは問題文次第。方向の定義を最初に確認する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>頂点5つ、辺 0-1,1-2,3-4 の連結成分は {0,1,2} と {3,4} の2つ。DFS を未訪問頂点から始めるたびに成分が1つ増える。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/atc001/tasks/dfs_a" target="_blank" rel="noopener"><span class="prob">ATC 001 A - 深さ優先探索</span><span class="pts">100点</span><span class="why">グリッドDFS入門。</span></a></li><li><a href="https://atcoder.jp/contests/abc075/tasks/abc075_c" target="_blank" rel="noopener"><span class="prob">ABC 075 C - Bridge</span><span class="pts">300点</span><span class="why">辺を除いて連結を調べる。</span></a></li><li><a href="https://atcoder.jp/contests/abc327/tasks/abc327_d" target="_blank" rel="noopener"><span class="prob">ABC 327 D - Good Tuple Problem</span><span class="pts">400点</span><span class="why">二部グラフ判定への応用。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson8">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson10">次の手法 →</a></div>
-    </section><section class="tech" id="lesson10">
-      <div class="tech-head"><span class="tech-no">10</span><div>
-        <span class="cat-chip">分類5 データ構造</span>
-        <h2>Union-Find（素集合データ構造）</h2><p class="essence">グループの合体と「同じグループか」を高速に</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「辺を追加していく」「2頂点が同じグループか何度も聞かれる」。</li><li>操作がオンライン（クエリが順に来る）で、合体だけが起きる（分割はない）。</li><li>連結成分の大きさ・個数を追跡したい。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>辺を追加しながら、2頂点が同じグループか答えよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d10" tabindex="0" aria-label="Union-Find（素集合データ構造）のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>分割（辺の削除）はできない。削除がある問題は、逆向きに処理して追加に変える工夫が要る（緑〜水）。</li><li>グループの大きさは根にだけ正しい値が入る。find してから読む。</li><li>頂点数が多いとき再帰 find は深さに注意。経路圧縮付きなら実用上問題ない。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>5頂点に辺 0-1, 2-3 を追加した時点でグループは {0,1},{2,3},{4} の3つ。辺 1-2 を追加すると2つになる。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/atc001/tasks/unionfind_a" target="_blank" rel="noopener"><span class="prob">ATC 001 B - Union Find</span><span class="pts">100点</span><span class="why">Union-Findの練習問題。</span></a></li><li><a href="https://atcoder.jp/contests/abc157/tasks/abc157_d" target="_blank" rel="noopener"><span class="prob">ABC 157 D - Friend Suggestions</span><span class="pts">400点</span><span class="why">グループの大きさを使う。</span></a></li><li><a href="https://atcoder.jp/contests/abc120/tasks/abc120_d" target="_blank" rel="noopener"><span class="prob">ABC 120 D - Decayed Bridges</span><span class="pts">400点</span><span class="why">削除を逆向き追加に変える応用。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson9">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson11">次の手法 →</a></div>
-    </section><section class="tech" id="lesson11">
-      <div class="tech-head"><span class="tech-no">11</span><div>
-        <span class="cat-chip">分類5 データ構造</span>
-        <h2>imos法（差分配列）</h2><p class="essence">区間への一括加算を、端点だけの記録で処理する</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「区間 [l,r] に +1 する操作が何度も来て、最後に各点の値を聞かれる」。</li><li>クエリが全部終わってから結果が要る（途中の値が要らない）。</li><li>累積和の逆操作として現れる。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>区間加算を繰り返した後の各要素を求めよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d11" tabindex="0" aria-label="imos法（差分配列）のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>右端 r の次 r+1 に −v を置く。半開区間 [l,r) なら diff[r]−=v。区間の約束を統一する。</li><li>途中の値を聞かれる問題では使えない。その場合は BIT・セグ木（緑〜水）。</li><li>2次元 imos は4隅に符号付きで置く。符号のパターンを小さい例で確認する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>[0,2] に+1、[1,3] に+1 すると結果は [1,2,2,1]。diff=[1,1,0,−1,−1] の累積和と一致する。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc014/tasks/abc014_3" target="_blank" rel="noopener"><span class="prob">ABC 014 C - AtColor</span><span class="pts">300点</span><span class="why">区間加算の重なりを数えるimos法。</span></a></li><li><a href="https://atcoder.jp/contests/abc158/tasks/abc158_d" target="_blank" rel="noopener"><span class="prob">ABC 158 D - String Formation</span><span class="pts">400点</span><span class="why">操作の記録の仕方を工夫する例。</span></a></li><li><a href="https://atcoder.jp/contests/abc035/tasks/abc035_c" target="_blank" rel="noopener"><span class="prob">ABC 035 C - オセロ</span><span class="pts">300点</span><span class="why">反転回数を差分で数える。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson10">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson12">次の手法 →</a></div>
-    </section><section class="tech" id="lesson12">
-      <div class="tech-head"><span class="tech-no">12</span><div>
-        <span class="cat-chip">分類5 データ構造</span>
-        <h2>座標圧縮</h2><p class="essence">大きい値の大小関係だけを、小さい添字に写す</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>値の範囲が 10⁹ なのに、要素数は 10⁵ 程度。</li><li>「何番目に小さいか」「大小関係」だけが答えに効き、値そのものは要らない。</li><li>配列を添字にしたいが値が大きすぎて配列が作れない。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>各要素が何番目に小さいかを求めよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d12" tabindex="0" aria-label="座標圧縮のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>重複の扱い：同じ値は同じ順位にするのが普通。問題によっては出現順で区別する。</li><li>区間 [l,r] の圧縮では r+1 も一緒に圧縮しないと、隣接区間の間に隙間が消えて誤る（imosと併用時）。</li><li>圧縮後の値で配列を作るサイズは要素数以下。元の値に戻す表も保持する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>[10⁹, −10⁹, 0] は [2,0,1] になる。中央値や順位の計算は圧縮後でそのままできる。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc036/tasks/abc036_c" target="_blank" rel="noopener"><span class="prob">ABC 036 C - 座圧</span><span class="pts">300点</span><span class="why">座標圧縮そのものの問題。</span></a></li><li><a href="https://atcoder.jp/contests/abc213/tasks/abc213_c" target="_blank" rel="noopener"><span class="prob">ABC 213 C - Reorder Cards</span><span class="pts">300点</span><span class="why">行と列を別々に圧縮する。</span></a></li><li><a href="https://atcoder.jp/contests/abc051/tasks/abc051_d" target="_blank" rel="noopener"><span class="prob">ABC 051 D - Candidates of No Shortest Paths</span><span class="pts">400点</span><span class="why">圧縮ではないが、値の読み替えの参考に。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson11">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson13">次の手法 →</a></div>
-    </section><section class="tech" id="lesson13">
-      <div class="tech-head"><span class="tech-no">13</span><div>
-        <span class="cat-chip">分類6 文字列</span>
-        <h2>ランレングス・部分文字列の数え上げ</h2><p class="essence">連続する同じ文字の塊として文字列を見る</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「同じ文字が連続する区間」「部分文字列として何回現れるか」。</li><li>文字列の長さが 10⁵ で、部分文字列の全列挙 O(N²) は無理。</li><li>操作が「連続区間をまとめて」効く。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>連続する同じ文字を塊に分けて数えよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d13" tabindex="0" aria-label="ランレングス・部分文字列の数え上げのデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>部分文字列の個数は N(N+1)/2 で、N=10⁵ なら約5×10⁹。64bitで持つ。</li><li>塊の端（最初と最後）の扱いで答えがずれる。小さい文字列で手計算と照合する。</li><li>「部分列」と「部分文字列」は別物。連続かどうかを問題文で確認する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>"aaab" の塊は (a,3),(b,1)。'a' を含む部分文字列は全10通り中、bだけの1通りを除いた9通り。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc098/tasks/abc098_b" target="_blank" rel="noopener"><span class="prob">ABC 098 B - Cut and Count</span><span class="pts">200点</span><span class="why">切断位置を全探索して数える。</span></a></li><li><a href="https://atcoder.jp/contests/abc158/tasks/abc158_d" target="_blank" rel="noopener"><span class="prob">ABC 158 D - String Formation</span><span class="pts">400点</span><span class="why">文字列操作を deque で処理する。</span></a></li><li><a href="https://atcoder.jp/contests/abc137/tasks/abc137_c" target="_blank" rel="noopener"><span class="prob">ABC 137 C - Green Bin</span><span class="pts">300点</span><span class="why">ソートした文字列をキーに数える。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson12">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson14">次の手法 →</a></div>
-    </section><section class="tech" id="lesson14">
-      <div class="tech-head"><span class="tech-no">14</span><div>
-        <span class="cat-chip">分類7 数学</span>
-        <h2>mod演算・繰り返し二乗法</h2><p class="essence">大きい冪・割り算を mod の世界で計算する</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>答えを 10⁹+7 などで割った余りで出力せよ、と指定がある。</li><li>a^N の N が 10⁹〜10¹⁸ と大きい。</li><li>組み合わせ nCk を mod で求める必要がある。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>a^N mod M を高速に計算せよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d14" tabindex="0" aria-label="mod演算・繰り返し二乗法のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>mod の割り算は逆元を掛ける。mod が素数で割る数が mod の倍数でないときに使える（フェルマーの小定理）。</li><li>掛け算の途中結果は (mod−1)² まで膨らむ。mod≈10⁹ なら 64bit に収まるが、mod が大きい場合は注意。</li><li>負の数の mod は言語で挙動が違う。C++ では ((x%M)+M)%M と正に直す。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>2^10=1024。2^100 mod 1000 は繰り返し二乗法で 376。階乗と逆階乗を前計算すれば nCk mod 1e9+7 が O(1) で答えられる。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_d" target="_blank" rel="noopener"><span class="prob">ABC 167 D - Teleporter</span><span class="pts">400点</span><span class="why">繰り返しを周期で処理する。</span></a></li><li><a href="https://atcoder.jp/contests/abc156/tasks/abc156_d" target="_blank" rel="noopener"><span class="prob">ABC 156 D - Bouquet</span><span class="pts">400点</span><span class="why">組み合わせを mod で計算する。</span></a></li><li><a href="https://atcoder.jp/contests/abc178/tasks/abc178_c" target="_blank" rel="noopener"><span class="prob">ABC 178 C - Ubiquity</span><span class="pts">400点</span><span class="why">包除原理＋冪乗 mod。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson13">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson15">次の手法 →</a></div>
-    </section><section class="tech" id="lesson15">
-      <div class="tech-head"><span class="tech-no">15</span><div>
-        <span class="cat-chip">分類7 数学</span>
-        <h2>素数判定・篩・約数列挙</h2><p class="essence">√N までの試し割りと、篩による一括判定</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「素数かどうか」「約数の個数」「素因数分解」が問題の核。</li><li>N が 10¹² 程度なら試し割り O(√N)、10⁶ 以下の全判定なら篩。</li><li>「N 以下の素数の個数」を何度も聞かれる。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>N が素数か判定せよ／約数を列挙せよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d15" tabindex="0" aria-label="素数判定・篩・約数列挙のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>1は素数ではない。判定の境界を最初に処理する。</li><li>試し割りは i*i≤N の条件で回す。i*i が overflow する場合は i≤N/i と書く。</li><li>素因数分解で同じ素数を何回割ったか（指数）を数え忘れない。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>100以下の素数は25個。60=2²×3×5 で、約数の個数は (2+1)(1+1)(1+1)=12個。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc149/tasks/abc149_c" target="_blank" rel="noopener"><span class="prob">ABC 149 C - Next Prime</span><span class="pts">200点</span><span class="why">素数判定を繰り返す。</span></a></li><li><a href="https://atcoder.jp/contests/abc142/tasks/abc142_d" target="_blank" rel="noopener"><span class="prob">ABC 142 D - Disjoint Set of Common Divisors</span><span class="pts">400点</span><span class="why">gcd の素因数を数える。</span></a></li><li><a href="https://atcoder.jp/contests/abc084/tasks/abc084_d" target="_blank" rel="noopener"><span class="prob">ABC 084 D - 2017-like Number</span><span class="pts">400点</span><span class="why">篩＋累積和で区間の素数を数える。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson14">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson16">次の手法 →</a></div>
-    </section><section class="tech" id="lesson16">
-      <div class="tech-head"><span class="tech-no">16</span><div>
-        <span class="cat-chip">分類8 幾何</span>
-        <h2>外積・ベクトルの符号</h2><p class="essence">2ベクトルの回転方向を、符号だけで判定する</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「点が直線のどちら側か」「多角形が凸か」「線分が交わるか」。</li><li>角度そのものではなく、左回り/右回り/一直線の区別だけが要る。</li><li>座標が整数で、浮動小数点の誤差を避けたい。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>点 C がベクトル AB の左側か右側か判定せよ</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d16" tabindex="0" aria-label="外積・ベクトルの符号のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>座標が 10⁹ 級だと外積は 10¹⁸ 級。64bit の上限に近いので、差を取る順序と型を確認する。</li><li>外積の符号の向き（左が正）は座標系の約束に依存する。小さい例で1回確認する。</li><li>面積は外積の絶対値の半分。多角形の面積は頂点を順に外積和する（靴紐公式）。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>三角形 (0,0),(4,0),(1,3) の面積は |12|/2=6。凸多角形判定は、連続する辺の外積の符号が全部同じかを見る。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc266/tasks/abc266_c" target="_blank" rel="noopener"><span class="prob">ABC 266 C - Convex Quadrilateral</span><span class="pts">300点</span><span class="why">外積の符号で凸判定する。</span></a></li><li><a href="https://atcoder.jp/contests/abc197/tasks/abc197_d" target="_blank" rel="noopener"><span class="prob">ABC 197 D - Opposite</span><span class="pts">400点</span><span class="why">回転の計算。</span></a></li><li><a href="https://atcoder.jp/contests/abc207/tasks/abc207_d" target="_blank" rel="noopener"><span class="prob">ABC 207 D - Congruence Points</span><span class="pts">400点</span><span class="why">点集合の合同判定。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson15">← 前の手法</a><a href="#map">手法一覧へ</a><a class="next" href="#lesson17">次の手法 →</a></div>
-    </section><section class="tech" id="lesson17">
-      <div class="tech-head"><span class="tech-no">17</span><div>
-        <span class="cat-chip">分類9 ヒューリスティクス・乱択</span>
-        <h2>シミュレーションと周期検出</h2><p class="essence">状態が繰り返すなら、周期で一気に進める</p></div></div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">1</span><h3>見分け方 — こういう問題文のときに使う</h3></div>
-        <ul><li>「K回操作した後の状態」で、K が 10¹⁸ のように巨大。</li><li>状態の種類数が限られていて、いつか同じ状態に戻る。</li><li>操作が決定的（次の状態が今の状態だけで決まる）。</li></ul><div class="quote"><span class="q-lbl">問題文の合図</span><q>K回移動した後の位置を求めよ（Kは巨大）</q></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
-        <div class="demo" data-demo="d17" tabindex="0" aria-label="シミュレーションと周期検出のデモ">
-          <div class="stage"></div>
-          <p class="caption"></p>
-          <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
-          <p class="keys">キーボードの ← → でも進められる</p>
-        </div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
-        <ul><li>周期の開始位置（μ）と長さ（λ）を両方記録する。訪問時刻を配列に持つのが確実。</li><li>状態が「位置＋向き」など複合の場合、状態の定義を漏らすと周期を誤検出する。</li><li>K が小さいうちに終わる場合（周期に入る前に K 回到達）を分岐する。</li></ul>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
-        <div class="example"><p>数列 x→(2x) mod 7 は 1,2,4,1,2,4,… と周期3。10¹⁸ 番目は周期内の位置を余りで決める。</p></div>
-      </div>
-      <div class="part">
-        <div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
-        <ul class="probs"><li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_d" target="_blank" rel="noopener"><span class="prob">ABC 167 D - Teleporter</span><span class="pts">400点</span><span class="why">周期検出の典型。</span></a></li><li><a href="https://atcoder.jp/contests/abc241/tasks/abc241_e" target="_blank" rel="noopener"><span class="prob">ABC 241 E - Putting Candies</span><span class="pts">400点</span><span class="why">状態が値で決まる周期。</span></a></li><li><a href="https://atcoder.jp/contests/abc258/tasks/abc258_e" target="_blank" rel="noopener"><span class="prob">ABC 258 E - Packing Potatoes</span><span class="pts">400点</span><span class="why">周期＋累積和。</span></a></li></ul>
-      </div>
-      <div class="tech-nav"><a href="#lesson16">← 前の手法</a><a href="#map">手法一覧へ</a></div>
-    </section>
-  <div class="next-color" style="background:#006400"><p>茶色の手法が手に馴染んだら、次は緑色。ダイクストラ・区間DP・BITなど、道具の数が一段増える。</p><a href="../lu-se-koda/">緑色コーダーへ →</a></div>
-  <footer>例題リンクはAtCoderの問題ページへ。難易度は目安で、同じ問題でも解法によって必要な手法は変わる。</footer>
+    <div class="tech-head"><div class="tech-no">1</div><div>
+      <span class="cat-chip">分類1 列挙・探索</span><h2>bit全探索</h2>
+      <p class="essence">「選ぶ／選ばない」の2択がN個並んだら、部分集合を0〜2<sup>N</sup>−1のビット列として全部試す。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>N個の品物からいくつか選びます</q>／<q>スイッチのON/OFFの組み合わせ</q>／<q>1 ≤ N ≤ 20</q>／<q>合計がちょうどKになる選び方</q>
+      </div>
+      <ul>
+        <li>各要素に<b>入れる／入れない</b>の2択があり、候補は2<sup>N</sup>通り。N ≤ 20 なら約100万通りで試し切れる（灰色の<a href="../hui-se-koda/#lesson1">計算量の見積もり</a>が前提）。</li>
+        <li>聞かれているのが、条件を満たす選び方の<b>個数・最大値・存在するか</b>。</li>
+        <li>N = 30 になると2<sup>30</sup> ≈ 10<sup>9</sup>通りで破綻する。そのときはDP（手法6）など別の型を疑う。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="bit" tabindex="0" aria-label="bit全探索デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">シフトの型</span>：候補数は <code>1 &lt;&lt; N</code>。Nが大きいとintを溢れるので、C++では <code>1LL &lt;&lt; N</code> にする。</li>
+        <li><b>ビットと要素の対応</b>：i番目の要素を選ぶかどうかは <code>mask &gt;&gt; i &amp; 1</code>。対応を最初に決めて固定する。</li>
+        <li><b>空集合</b>：mask = 0（何も選ばない）を数えるかどうかは問題文次第。合計0が条件を満たす場合に効く。</li>
+        <li><b>計算量</b>：各候補でN個見ると O(2<sup>N</sup> · N)。N = 20 で約2×10<sup>7</sup>回が目安。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>重さと価値が (2,3)、(3,4)、(4,5) の品物3個から、重さ合計7以下で価値最大の選び方。候補は2<sup>3</sup> = 8通り。</p>
+        <div class="table-wrap"><table>
+          <tr><th>mask</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr>
+          <tr><th>重さ</th><td>0</td><td>2</td><td>3</td><td>5</td><td>4</td><td>6</td><td>7</td><td>9</td></tr>
+          <tr><th>価値</th><td>0</td><td>3</td><td>4</td><td>7</td><td>5</td><td>8</td><td>9</td><td>12</td></tr>
+        </table></div>
+        <p>重さ7以下（111は重さ9で除外）の中で価値最大は mask = 110 の<span class="num">9</span>（2個目と3個目）。全部並べれば漏れがない。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc167/tasks/abc167_c"><span class="prob">ABC167C - Skill Up</span><span class="pts">300点</span><span class="why">買う本の部分集合を列挙し、全技能が目標以上か判定する</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc128/tasks/abc128_c"><span class="prob">ABC128C - Switches</span><span class="pts">300点</span><span class="why">スイッチのON/OFF全通りを試し、電球の条件を数える</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#map">← 手法一覧</a><a class="next" href="#lesson2">2 順列全探索 →</a></nav>
+  </section>
+
+  <!-- 2 順列全探索 -->
+  <section class="tech" id="lesson2">
+    <div class="tech-head"><div class="tech-no">2</div><div>
+      <span class="cat-chip">分類1 列挙・探索</span><h2>順列全探索</h2>
+      <p class="essence">並び順そのものが候補。N個の順列N!通りを全部試して、順序で変わる結果を評価する。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>N個の町をすべて1回ずつ訪れる順序</q>／<q>並べ替えてできる文字列</q>／<q>1 ≤ N ≤ 8</q>／<q>訪問順序を自由に決めてよい</q>
+      </div>
+      <ul>
+        <li>答えが<b>順序</b>で変わり、候補が並び替え全部（N!通り）になる。</li>
+        <li>N ≤ 8 なら40320通り、N = 10 でも360万通り。各順列の評価が O(N) なら全体で約3.6×10<sup>7</sup>回が限界の目安。</li>
+        <li>「選ぶだけ」で順序が関係ないならbit全探索（手法1）。順序が要るかどうかで使い分ける。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="perm" tabindex="0" aria-label="順列全探索デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>候補数を先に数える</b>：N! は急に増える。N = 11 で約4000万通り。書く前に上限と比べる。</li>
+        <li><b>重複要素</b>：C++の <code>next_permutation</code> はソート済みから始めると相異なる順列だけが出る。Pythonの <code>itertools.permutations</code> は重複も出すので除去が要る場合がある。</li>
+        <li><b>固定できる要素</b>：巡回型では出発点を固定すると候補が1/Nになる（同じ巡回をN回数えない）。</li>
+        <li><b>評価の重さ</b>：順列ごとに O(N<sup>2</sup>) の評価をすると全体がN!·N<sup>2</sup>になる。評価は軽く保つ。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>町A(0,0)、B(3,0)、C(3,4)をこの順に訪れる経路長（マンハッタン距離の合計）を、6通り全部で比べる。</p>
+        <div class="table-wrap"><table>
+          <tr><th>順序</th><th>ABC</th><th>ACB</th><th>BAC</th><th>BCA</th><th>CAB</th><th>CBA</th></tr>
+          <tr><th>経路長</th><td>7</td><td>11</td><td>10</td><td>11</td><td>10</td><td>7</td></tr>
+        </table></div>
+        <p>最短はABCとCBAの<span class="num">7</span>。逆順は同じ長さになるので、出発点を固定すれば調べるのは半分で済む。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc145/tasks/abc145_c"><span class="prob">ABC145C - Average Length</span><span class="pts">300点</span><span class="why">町の訪問順を全列挙して経路長の平均を取る</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc183/tasks/abc183_c"><span class="prob">ABC183C - Travel</span><span class="pts">300点</span><span class="why">出発点を固定し、残りの訪問順を全列挙する巡回型</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson1">← 1 bit全探索</a><a href="#map">手法一覧</a><a class="next" href="#lesson3">3 二分探索 →</a></nav>
+  </section>
+
+  <!-- 3 二分探索 -->
+  <section class="tech" id="lesson3">
+    <div class="tech-head"><div class="tech-no">3</div><div>
+      <span class="cat-chip">分類1 列挙・探索</span><h2>二分探索</h2>
+      <p class="essence">「ここから先は全部Yes」という単調な境界を、半分ずつ絞って O(log N) で見つける。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>x以上の要素のうち最小のもの</q>／<q>条件を満たす最小の整数</q>／<q>ソート済みの配列</q>／<q>1 ≤ N, Q ≤ 10<sup>5</sup></q>
+      </div>
+      <ul>
+        <li>対象が<b>ソート済み</b>、または判定結果が「No…No Yes…Yes」と<b>単調</b>に切り替わる。</li>
+        <li>「より小さい個数」「以上である個数」を何度も聞かれる形は、ソート＋二分探索で1回あたり O(log N)。</li>
+        <li>単調でない（YesとNoが交互に来る）なら境界は1つに定まらず、使えない。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="binary" tabindex="0" aria-label="二分探索デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">境界の定義</span>：「loは条件を満たさない、hiは満たす」と決めて半開区間 [lo, hi) で回すと、終了条件と答えの位置がずれない。</li>
+        <li><b>midの計算</b>：<code>mid = lo + (hi - lo) / 2</code> と書くと、lo + hi のオーバーフローを避けられる。</li>
+        <li><b>存在しない場合</b>：全要素がx未満なら答えは末尾の次（番兵）。配列の範囲外を読まないよう、位置として扱う。</li>
+        <li><b>標準機能を先に</b>：ソート済み配列なら <code>lower_bound</code> / <code>upper_bound</code>（Pythonは <code>bisect</code>）。自分で書くのは判定が単調な場合。</li>
+        <li><b>回数</b>：範囲が10<sup>9</sup>でも約30回、10<sup>5</sup>なら約17回で終わる。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>a = [3, 7, 11, 18, 25, 34, 47] で、20以上の最小の要素を探す。lo = −1（満たさない側の番兵）、hi = 7（満たす側の番兵）から始める。</p>
+        <div class="table-wrap"><table>
+          <tr><th>回</th><th>1</th><th>2</th><th>3</th></tr>
+          <tr><th>mid</th><td>3（a[3] = 18）</td><td>5（a[5] = 34）</td><td>4（a[4] = 25）</td></tr>
+          <tr><th>判定</th><td>18 &lt; 20 → lo = 3</td><td>34 ≥ 20 → hi = 5</td><td>25 ≥ 20 → hi = 4</td></tr>
+        </table></div>
+        <p>hi − lo = 1 になって終了。答えは a[4] = <span class="num">25</span>。7要素を3回で絞れた。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc146/tasks/abc146_c"><span class="prob">ABC146C - Buy an Integer</span><span class="pts">300点</span><span class="why">買える最大の整数を、判定の単調性で二分探索する</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc077/tasks/arc084_a"><span class="prob">ABC077C - Snuke Festival</span><span class="pts">300点</span><span class="why">ソート後にlower_boundで「より小さい／大きい個数」を数える</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson2">← 2 順列全探索</a><a href="#map">手法一覧</a><a class="next" href="#lesson4">4 しゃくとり法 →</a></nav>
+  </section>
+
+  <!-- 4 しゃくとり法 -->
+  <section class="tech" id="lesson4">
+    <div class="tech-head"><div class="tech-no">4</div><div>
+      <span class="cat-chip">分類1 列挙・探索</span><h2>しゃくとり法</h2>
+      <p class="essence">右端を前にだけ伸ばし、条件が崩れたら左端を追随させる。区間の両端が後戻りしないので全体 O(N)。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>連続する部分列で、和がK以下であるものの個数</q>／<q>1 ≤ a<sub>i</sub></q>（正の数だけ）／<q>条件を満たす最短の区間</q>
+      </div>
+      <ul>
+        <li><b>連続区間</b>について聞かれていて、右端を伸ばすと条件が一方方向にだけ変化する（和が増えるだけ、など）。</li>
+        <li>原型は<b>正の数だけ</b>の配列の「和がK以下の区間」。要素が正なら、左端を進めれば和は必ず減る。</li>
+        <li><span class="trap">負の数が混ざると崩れる</span>：左端を進めても和が増える場合があり、「条件が崩れたら左を進める」前提（単調性）が消える。その場合は累積和＋二分探索など別の型。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="twopointer" tabindex="0" aria-label="しゃくとり法デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>区間の表記</b>：半開区間 [l, r) で持つと、長さは r − l、右端を伸ばす操作が「a[r]を足してrを1進める」に統一できる。</li>
+        <li><b>数え方</b>：右端rを固定したとき、条件を満たす左端は l 〜 r−1 の全部、つまり r − l 個を一括で数えられる。</li>
+        <li><b>境界の向き</b>：和がK「以下」か「未満」か、積がK以下か。条件の等号の扱いで1つずれる。</li>
+        <li><b>左端が右端を追い越す場合</b>：要素1個でも条件を満たさないとき（a[i] &gt; K）は、区間が空になる。l ≤ r を保つ処理を入れる。</li>
+        <li><b>0の扱い</b>：積の区間では0が混ざると積が0になり、割り算で戻せない。0の個数を別に数える。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>a = [2, 1, 1, 3, 2]、K = 5 で、和が5以下の連続区間の個数。右端を1つずつ伸ばし、その右端で終わる区間を数える。</p>
+        <div class="table-wrap"><table>
+          <tr><th>右端の位置</th><th>0（値2）</th><th>1（値1）</th><th>2（値1）</th><th>3（値3）</th><th>4（値2）</th></tr>
+          <tr><th>左端l</th><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><th>区間の和</th><td>2</td><td>3</td><td>4</td><td>5</td><td>4</td></tr>
+          <tr><th>この右端で終わる個数</th><td>1</td><td>2</td><td>3</td><td>3</td><td>2</td></tr>
+        </table></div>
+        <p>右端3では和が2+1+1+3 = 7 &gt; 5 になるので左端を1まで進め、和は1+1+3 = 5。合計は 1+2+3+3+2 = <span class="num">11個</span>。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc130/tasks/abc130_d"><span class="prob">ABC130D - Enough Array</span><span class="pts">400点</span><span class="why">和がK以上の連続部分列を、右端を進めながら数える</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc032/tasks/abc032_c"><span class="prob">ABC032C - 列</span><span class="pts">300点</span><span class="why">積がK以下の最長区間。0の扱いが要になる</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson3">← 3 二分探索</a><a href="#map">手法一覧</a><a class="next" href="#lesson5">5 区間スケジューリング →</a></nav>
+  </section>
+
+  <!-- 5 区間スケジューリング -->
+  <section class="tech" id="lesson5">
+    <div class="tech-head"><div class="tech-no">5</div><div>
+      <span class="cat-chip">分類2 貪欲法</span><h2>区間スケジューリング</h2>
+      <p class="essence">重ならない区間を最大個数選ぶ問題は、終了時刻の早い順に選ぶ貪欲が最適になる。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>重ならないように選べる仕事の最大数</q>／<q>各区間 [l, r] が与えられます</q>／<q>会議室を1つだけ使います</q>
+      </div>
+      <ul>
+        <li>区間（開始・終了の組）が並び、<b>重ならないように選ぶ個数の最大化</b>が聞かれている。</li>
+        <li>各区間の価値が等しい（個数だけ）ことが前提。区間ごとに重みが付くと貪欲は崩れ、DP（手法6）の形になる。</li>
+        <li>灰色の<a href="../hui-se-koda/#lesson4">ソートして取る</a>の応用で、「その順で取っても損しない」根拠は交換論法で言える（注意点参照）。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="interval" tabindex="0" aria-label="区間スケジューリングデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">ソートのキー</span>：開始時刻ではなく<b>終了時刻</b>の早い順。開始順だと、早く始まる長い区間 [1,10] を取って後ろの短い区間を全部塞ぐ反例がある。</li>
+        <li><b>端点の扱い</b>：終了時刻 = 次の開始時刻のとき、両方選べるかどうかは問題文次第（「重ならない」の定義を確認する）。</li>
+        <li><b>なぜ最適か</b>：最適解の最初の区間を、最も早く終わる区間に交換しても、残りの区間は元の終了以降に始まるので重ならず、個数も変わらない。これを繰り返せるから貪欲でよい。</li>
+        <li><b>計算量</b>：ソート O(N log N) ＋走査 O(N)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>区間 [1,3]、[2,4]、[3,5]、[4,6]、[5,7] から、端が接するのは重ならないとして最大個数を選ぶ。終了時刻順はこの並びのまま。</p>
+        <div class="table-wrap"><table>
+          <tr><th>区間</th><th>[1,3]</th><th>[2,4]</th><th>[3,5]</th><th>[4,6]</th><th>[5,7]</th></tr>
+          <tr><th>判定</th><td>選ぶ（終了3）</td><td>開始2 &lt; 3 で重なる</td><td>開始3 ≥ 3 で選ぶ（終了5）</td><td>開始4 &lt; 5 で重なる</td><td>開始5 ≥ 5 で選ぶ</td></tr>
+        </table></div>
+        <p>選べるのは [1,3]、[3,5]、[5,7] の<span class="num">3個</span>。全列挙（2<sup>5</sup> = 32通り）でも最大は3個で一致する。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc103/tasks/abc103_d"><span class="prob">ABC103D - Islands War</span><span class="pts">400点</span><span class="why">区間の右端で貪欲に選ぶ応用形</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc230/tasks/abc230_d"><span class="prob">ABC230D - Destroyer Takahashi</span><span class="pts">400点</span><span class="why">区間を最小個数の点で打つ貪欲。右端順が鍵になる</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson4">← 4 しゃくとり法</a><a href="#map">手法一覧</a><a class="next" href="#lesson6">6 DP入門 →</a></nav>
+  </section>
+
+  <!-- 6 DP入門 -->
+  <section class="tech" id="lesson6">
+    <div class="tech-head"><div class="tech-no">6</div><div>
+      <span class="cat-chip">分類3 動的計画法</span><h2>DP入門（部分和・ナップサック）</h2>
+      <p class="essence">状態を表にして、小さい問題の答えを保存して再利用する。同じ計算を繰り返さないための道具。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>重さの合計がW以下で、価値の合計を最大化してください</q>／<q>合計がちょうどKになる選び方があるか</q>／<q>階段を1段か2段ずつ登る方法の数</q>
+      </div>
+      <ul>
+        <li>選択の最適化や「ちょうど作れるか」で、<b>部分問題が重なる</b>（同じ残り容量・同じ位置の計算が何度も現れる）。</li>
+        <li>bit全探索（手法1）では候補が多すぎるが、状態の数（容量Wや位置N）は小さい、という形。</li>
+        <li>貪欲（手法5）に反例がある最適化もDPの合図。まず「dp[状態] = ○○」を日本語で書けるかが分かれ目。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="knapsack" tabindex="0" aria-label="ナップサックDPデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">状態の定義を先に書く</span>：「dp[w] = 容量w以下で得られる価値の最大」のように、添字の意味と値の意味を言葉で固定してから遷移を書く。</li>
+        <li><b>更新の向き</b>：0-1ナップサック（各品物1個まで）では容量を<b>大きい方から</b>更新する。小さい方からだと同じ品物を何度も使ってしまう。</li>
+        <li><b>初期値と到達不能</b>：部分和DPでは「作れる／作れない」を区別する。最大化DPで到達不能な状態は −∞ 側に置き、遷移で拾わない。</li>
+        <li><b>計算量</b>：状態数 × 遷移数。ナップサックは O(N·W)。Wが10<sup>9</sup>級なら表が作れないので、状態の取り方を変える必要がある。</li>
+        <li><b>答えの場所</b>：dp[W] か、表全体の最大かは定義次第。定義と答えの読み取りをセットで確認する。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>高さ [0, 10, 30, 20] の足場を1つ先か2つ先へ跳び、コストは高さの差の絶対値。dp[i] = 足場iまでの最小コスト。</p>
+        <div class="table-wrap"><table>
+          <tr><th>i</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+          <tr><th>dp[i]</th><td>0</td><td>10</td><td>min(30, 10+20) = 30</td><td>min(10+10, 30+10) = 20</td></tr>
+        </table></div>
+        <p>答えは dp[3] = <span class="num">20</span>（0→1→3と跳ぶ）。保存しない再帰だと部分問題を何度も解き直すが、表に保存すれば各状態は1回だけ計算する。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_a"><span class="prob">Educational DP Contest A - Frog 1</span><span class="pts">100点</span><span class="why">dp[i]の定義と遷移を固める最初の1問。上の例そのもの</span></a></li>
+        <li><a href="https://atcoder.jp/contests/dp/tasks/dp_d"><span class="prob">Educational DP Contest D - Knapsack 1</span><span class="pts">100点</span><span class="why">容量を状態にする0-1ナップサックの原型</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson5">← 5 区間スケジューリング</a><a href="#map">手法一覧</a><a class="next" href="#lesson7">7 隣接リスト →</a></nav>
+  </section>
+
+  <!-- 7 隣接リスト -->
+  <section class="tech" id="lesson7">
+    <div class="tech-head"><div class="tech-no">7</div><div>
+      <span class="cat-chip">分類4 グラフ・木</span><h2>隣接リストとグラフの表現</h2>
+      <p class="essence">辺の入力を「頂点ごとに、隣の頂点のリスト」へ変換する。BFS・DFSはすべてこの形を前提に動く。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>N個の頂点とM本の辺からなるグラフ</q>／<q>i番目の辺は頂点a<sub>i</sub>とb<sub>i</sub>を結びます</q>／<q>無向グラフ</q>／<q>有向グラフ</q>
+      </div>
+      <ul>
+        <li>入力が<b>頂点数・辺数・辺のリスト</b>の形で与えられる。探索（手法8・9）や連結判定の前段として、まずこの変換をする。</li>
+        <li>「何を頂点にし、何を辺にするか」で問題が決まる。マス・状態・人を頂点に読み替える場合もある。</li>
+        <li>辺が密（M ≈ N<sup>2</sup>）で「辺があるか」を何度も聞かれるなら隣接行列も候補だが、茶色では隣接リストが基本。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="adjacency" tabindex="0" aria-label="隣接リストデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">無向辺は両方向</span>：辺 a−b は a のリストに b、b のリストに a の両方を入れる。片方向だけだと到達できない頂点が出る。</li>
+        <li><b>頂点番号</b>：問題文は1始まりが多い。0始まりに変換するか、配列をN+1確保してそのまま使うか、最初に決める。</li>
+        <li><b>辺の属性</b>：重みや辺番号が要る問題では、隣の頂点だけでなく組（行き先、重み）で持つ。</li>
+        <li><b>多重辺・自己ループ</b>：同じ辺が複数本ある入力や、自分への辺がありうるかを確認する。探索では訪問済み管理が吸収する。</li>
+        <li><b>計算量</b>：構築 O(V + E)、メモリも O(V + E)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>頂点4個、無向辺が 1−2、2−3、1−4 の3本。隣接リストは次の形になる。</p>
+        <div class="table-wrap"><table>
+          <tr><th>頂点</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+          <tr><th>隣の頂点</th><td>2, 4</td><td>1, 3</td><td>2</td><td>1</td></tr>
+        </table></div>
+        <p>リストの要素数は辺3本 × 2方向 = <span class="num">6個</span>。頂点1から辿ると 1→2→3 と 1→4 で全頂点に到達できることが、この形からすぐ読める。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc204/tasks/abc204_c"><span class="prob">ABC204C - Tour</span><span class="pts">300点</span><span class="why">有向グラフの隣接リストを作って各頂点からDFSする</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson6">← 6 DP入門</a><a href="#map">手法一覧</a><a class="next" href="#lesson8">8 BFS →</a></nav>
+  </section>
+
+  <!-- 8 BFS -->
+  <section class="tech" id="lesson8">
+    <div class="tech-head"><div class="tech-no">8</div><div>
+      <span class="cat-chip">分類4 グラフ・木</span><h2>BFS（幅優先探索）</h2>
+      <p class="essence">キューで近い順に頂点を広げる探索。重みなしグラフの最短経路（最少手数）の答えになる。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>スタートからゴールまでの最少手数</q>／<q>上下左右に1マスずつ移動できます</q>／<q>何手でたどり着けるか</q>／<q>到達できない場合は−1を出力</q>
+      </div>
+      <ul>
+        <li><b>最少手数・最短距離</b>が聞かれていて、1回の移動のコストが全部同じ（重みなし）。</li>
+        <li>盤面のマスを頂点、隣り合うマスへの移動を辺とみなす形が典型。灰色の<a href="../hui-se-koda/#lesson3">グリッド走査</a>との違いは「到達・手数」を聞かれること。</li>
+        <li>辺ごとにコストが違う問題ではBFSの前提が崩れる（緑色のダイクストラ法へ）。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="bfs" tabindex="0" aria-label="BFSデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">訪問済みはキューに入れる時点で付ける</span>：取り出す時点で付けると、同じ頂点が何度もキューに入って重複が爆発する。</li>
+        <li><b>距離配列</b>：dist を −1（未訪問）で初期化し、スタートは0。dist がそのまま最少手数になる。</li>
+        <li><b>到達できない場合</b>：dist が −1 のままなら到達不能。出力形式（−1など）を問題文で確認する。</li>
+        <li><b>盤面の範囲チェック</b>：隣のマスを読む前に盤面内かどうかを確認する（灰色のグリッド走査と同じ）。</li>
+        <li><b>計算量</b>：各頂点・各辺を1回ずつ見るので O(V + E)。キューは手法10。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>頂点1から辺 1−2、2−3、1−4、4−3 のグラフで、頂点3までの最少手数。距離は dist[1] = 0 から広がる。</p>
+        <div class="table-wrap"><table>
+          <tr><th>手数</th><th>0</th><th>1</th><th>2</th></tr>
+          <tr><th>到達する頂点</th><td>1</td><td>2, 4</td><td>3</td></tr>
+        </table></div>
+        <p>頂点3には 1→2→3 でも 1→4→3 でも<span class="num">2手</span>。近い順に広げるので、最初に到達した手数がそのまま最少になる。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc007/tasks/abc007_3"><span class="prob">ABC007C - 幅優先探索</span><span class="pts">300点</span><span class="why">迷路の最短手数を距離配列で求める原型</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc088/tasks/abc088_d"><span class="prob">ABC088D - Grid Repainting</span><span class="pts">400点</span><span class="why">最短経路長から、塗り替えられるマスの最大数を引く</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson7">← 7 隣接リスト</a><a href="#map">手法一覧</a><a class="next" href="#lesson9">9 DFS →</a></nav>
+  </section>
+
+  <!-- 9 DFS -->
+  <section class="tech" id="lesson9">
+    <div class="tech-head"><div class="tech-no">9</div><div>
+      <span class="cat-chip">分類4 グラフ・木</span><h2>DFS（深さ優先探索）</h2>
+      <p class="essence">再帰で奥まで潜る探索。連結成分の数え上げ、到達可能性の判定、木の走査に使う。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>島の個数を求めてください</q>／<q>ゴールに到達できるか判定してください</q>／<q>同じグループに属する頂点</q>／<q>辺を1本取り除くと連結でなくなるか</q>
+      </div>
+      <ul>
+        <li>聞かれているのが<b>連結成分の数・大きさ、到達できるかどうか</b>で、最短手数は要らない。</li>
+        <li>BFS（手法8）との使い分けは「最短が要るか（BFS）／全部たどれば十分か（DFS）」。</li>
+        <li>盤面では「陸（#）が上下左右でつながった塊」を数える形が典型。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="dfs" tabindex="0" aria-label="DFSデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>訪問済みは入った直後に付ける</b>：付け忘れると無限に潜る。BFSと同じく、発見した時点で印を付ける。</li>
+        <li><span class="trap">再帰の深さ</span>：頂点が10<sup>5</sup>個の一直線のグラフでは再帰が深くなりすぎる。Pythonは再帰上限の引き上げ、C++はスタックオーバーフローに注意し、必要なら明示的なスタック（手法10）に置き換える。</li>
+        <li><b>方向の定義</b>：盤面で斜めもつながるとみなすか（4方向／8方向）は問題文次第。</li>
+        <li><b>成分の数え方</b>：全頂点を見て、未訪問の頂点からDFSを始めるたびに成分が1つ増える。</li>
+        <li><b>計算量</b>：O(V + E)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>3×4の盤面（#が陸、.が海）で島の個数を数える。上下左右でつながる陸が1つの島。</p>
+        <div class="table-wrap"><table>
+          <tr><th>行＼列</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+          <tr><th>1</th><td>#</td><td>#</td><td>.</td><td>#</td></tr>
+          <tr><th>2</th><td>.</td><td>#</td><td>.</td><td>.</td></tr>
+          <tr><th>3</th><td>#</td><td>.</td><td>#</td><td>#</td></tr>
+        </table></div>
+        <p>左上の塊（3マス）、右上の1マス、左下の1マス、右下の2マスで、島は<span class="num">4個</span>。未訪問の陸からDFSで塗り潰すたびに1つ数える。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/atc001/tasks/dfs_a"><span class="prob">AtCoder Typical Contest 001 A - 深さ優先探索</span><span class="pts">入門</span><span class="why">グリッド上でゴールへ到達できるかの判定</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc075/tasks/abc075_c"><span class="prob">ABC075C - Bridge</span><span class="pts">300点</span><span class="why">辺を1本除いて連結かどうかをDFSで確かめる</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson8">← 8 BFS</a><a href="#map">手法一覧</a><a class="next" href="#lesson10">10 キューとスタック →</a></nav>
+  </section>
+
+  <!-- 10 キューとスタック -->
+  <section class="tech" id="lesson10">
+    <div class="tech-head"><div class="tech-no">10</div><div>
+      <span class="cat-chip">分類5 データ構造</span><h2>キューとスタック</h2>
+      <p class="essence">キューは先入れ先出し、スタックは後入れ先出し。BFSとDFSの心臓部であり、括弧列判定の土台。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>先に来た人から順に処理します</q>／<q>括弧列が正しいか判定してください</q>／<q>文字列の先頭と末尾に文字を追加する操作</q>
+      </div>
+      <ul>
+        <li>処理順が<b>到着順</b>ならキュー、<b>直近のものから</b>ならスタック。BFS（手法8）はキュー、再帰DFS（手法9）は暗黙のスタック。</li>
+        <li>括弧の対応・入れ子構造の判定はスタックの典型。「開きを積み、閉じで対応する開きを取り出す」。</li>
+        <li>両端への追加・取り出しが要る場合は両端キュー（deque）。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="queue" tabindex="0" aria-label="キューとスタックデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">Pythonのlistのpop(0)はO(N)</span>：先頭から取り出すたびに全体がずれる。キューは <code>collections.deque</code> を使う。</li>
+        <li><b>空のまま取り出さない</b>：取り出す前に空かどうかを確認する。括弧判定では「閉じが来たのにスタックが空」が不正の合図。</li>
+        <li><b>最後の確認</b>：括弧判定は、全部処理した後にスタックが空であることまで含めて正しい。</li>
+        <li><b>操作の計算量</b>：入れる・取り出すはどちらも O(1)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>括弧列 "(()())" が正しいか、スタックで判定する。</p>
+        <div class="table-wrap"><table>
+          <tr><th>読む文字</th><th>(</th><th>(</th><th>)</th><th>(</th><th>)</th><th>)</th></tr>
+          <tr><th>スタック（下→上）</th><td>(</td><td>((</td><td>(</td><td>((</td><td>(</td><td>空</td></tr>
+        </table></div>
+        <p>最後に空になったので<span class="num">正しい括弧列</span>。"())" なら3文字目の閉じでスタックが空のまま取り出そうとするので、正しくない。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc158/tasks/abc158_d"><span class="prob">ABC158D - String Formation</span><span class="pts">400点</span><span class="why">反転フラグと両端キューで前後への追加を処理する</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson9">← 9 DFS</a><a href="#map">手法一覧</a><a class="next" href="#lesson11">11 いもす法 →</a></nav>
+  </section>
+
+  <!-- 11 いもす法 -->
+  <section class="tech" id="lesson11">
+    <div class="tech-head"><div class="tech-no">11</div><div>
+      <span class="cat-chip">分類5 データ構造</span><h2>いもす法</h2>
+      <p class="essence">区間への一括加算を「始点に+v、終点の次に−v」と記録し、最後に累積和を取って一括処理する。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>区間 [l, r] に+1する操作をQ回行います</q>／<q>すべての操作の後の各点の値を求めてください</q>／<q>重なっている区間の最大数</q>
+      </div>
+      <ul>
+        <li><b>区間加算が何度も</b>あり、聞かれているのが<b>全部終わった後の状態</b>。途中の状態を聞かれる場合は使えない。</li>
+        <li>灰色の<a href="../hui-se-koda/#lesson6">累積和</a>の逆向き：累積和が「区間の和を引く」なら、いもす法は「区間に足す記録を両端に置く」。</li>
+        <li>愚直に区間を塗ると O(N·Q)。いもす法は記録2Q回＋累積N回で O(N + Q)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="imos" tabindex="0" aria-label="いもす法デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">−vは終点の次に置く</span>：閉区間 [l, r] への加算は diff[l] += v、diff[r+1] −= v。r に置くと1つ手前で効果が切れる。</li>
+        <li><b>配列の確保</b>：r+1 に書くので、長さは N+1 以上確保する。</li>
+        <li><b>添字の変換</b>：問題文の1始まりを0始まりに直すかどうか、最初に決めて統一する。半開区間 [l, r) なら diff[l] += v、diff[r] −= v。</li>
+        <li><b>型</b>：加算が積み重なると合計は大きくなる。long long で持つ。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>点0〜4に、区間 [0,2] と [1,4] へそれぞれ+1する（0始まりの閉区間）。</p>
+        <div class="table-wrap"><table>
+          <tr><th>位置</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><th>diff（記録）</th><td>+1</td><td>+1</td><td>0</td><td>−1</td><td>0</td><td>−1</td></tr>
+          <tr><th>累積した値</th><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+        </table></div>
+        <p>点0〜4の値は <span class="num">1, 2, 2, 1, 1</span>。区間を1点ずつ塗る作業が、両端の記録4回と累積1回に置き換わった。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc035/tasks/abc035_c"><span class="prob">ABC035C - オセロ</span><span class="pts">300点</span><span class="why">区間反転を差分記録＋累積和で一括処理する</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc014/tasks/abc014_3"><span class="prob">ABC014C - AtColor</span><span class="pts">300点</span><span class="why">区間への+1を重ね、重なりが最大の点を探す</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson10">← 10 キューとスタック</a><a href="#map">手法一覧</a><a class="next" href="#lesson12">12 2次元累積和 →</a></nav>
+  </section>
+
+  <!-- 12 2次元累積和 -->
+  <section class="tech" id="lesson12">
+    <div class="tech-head"><div class="tech-no">12</div><div>
+      <span class="cat-chip">分類5 データ構造</span><h2>2次元累積和</h2>
+      <p class="essence">累積和を2次元に拡張し、長方形領域の和を包除原理で O(1) で答える前計算。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>長方形領域内の合計をQ回求めてください</q>／<q>部分行列の和</q>／<q>H行W列の盤面と、質問が与えられます</q>
+      </div>
+      <ul>
+        <li><b>長方形の和を何度も聞かれる</b>。灰色の<a href="../hui-se-koda/#lesson6">累積和</a>（1次元）の拡張で、値が途中で変わらないことが前提。</li>
+        <li>前計算 O(H·W) の表を作れば、質問1回は足し引き4回で終わる。</li>
+        <li>いもす法（手法11）の2次元版と対になる：こちらは「和を聞く」、あちらは「区間に足す」。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="prefix2d" tabindex="0" aria-label="2次元累積和デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>表の定義</b>：S[i][j] = 左上から i行×j列の長方形の合計。先頭に0の行・列を足して (H+1)×(W+1) で持つと、端の処理が消える。</li>
+        <li><span class="trap">包除の符号</span>：長方形 [r1, r2) × [c1, c2) の和は S[r2][c2] − S[r1][c2] − S[r2][c1] + S[r1][c1]。最後の + を落とすと左上を二重に引く。</li>
+        <li><b>区間の変換</b>：問題文の閉区間（1始まり）は半開区間に直してから使う。1次元累積和と同じ決め打ち。</li>
+        <li><b>型</b>：合計は long long。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>盤面 [[1,2,3],[4,5,6],[7,8,9]] で、右下2×2（5,6,8,9）の合計を求める。S は0の行・列を足した表。</p>
+        <div class="table-wrap"><table>
+          <tr><th>S</th><th>0列</th><th>1列</th><th>2列</th><th>3列</th></tr>
+          <tr><th>0行</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th>1行</th><td>0</td><td>1</td><td>3</td><td>6</td></tr>
+          <tr><th>2行</th><td>0</td><td>5</td><td>12</td><td>21</td></tr>
+          <tr><th>3行</th><td>0</td><td>12</td><td>27</td><td>45</td></tr>
+        </table></div>
+        <p>右下2×2は S[3][3] − S[1][3] − S[3][1] + S[1][1] = 45 − 6 − 12 + 1 = <span class="num">28</span>（5+6+8+9と一致）。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc005/tasks/abc005_4"><span class="prob">ABC005D - おいしいたこ焼きの焼き方</span><span class="pts">400点</span><span class="why">長方形和を前計算してから全探索する</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson11">← 11 いもす法</a><a href="#map">手法一覧</a><a class="next" href="#lesson13">13 priority_queue →</a></nav>
+  </section>
+
+  <!-- 13 priority_queue -->
+  <section class="tech" id="lesson13">
+    <div class="tech-head"><div class="tech-no">13</div><div>
+      <span class="cat-chip">分類5 データ構造</span><h2>priority_queue（優先度付きキュー）</h2>
+      <p class="essence">「今いちばん大きい（小さい）ものを取り出す」を O(log N) で行う構造。貪欲の相方として頻出する。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>毎回いちばん高い商品に割引券を使います</q>／<q>大きい順にK回操作します</q>／<q>最小の要素を取り出して、値を変えて戻します</q>
+      </div>
+      <ul>
+        <li><b>最大値（最小値）の取り出しと、値の追加・更新が交互に繰り返される</b>。毎回ソートし直すと O(N<sup>2</sup> log N) になる形。</li>
+        <li>最初に全部並べて終わりならソート（灰色の<a href="../hui-se-koda/#lesson4">ソートして取る</a>）で足りる。途中で要素が増減するのがヒープの合図。</li>
+        <li>「大きい順に取る貪欲」を、値が変わりながら繰り返す問題の実装手段になる。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="heap" tabindex="0" aria-label="priority_queueデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>最大か最小か</b>：C++の <code>priority_queue</code> は最大、Pythonの <code>heapq</code> は最小が取り出される。逆が要る場合は符号を反転して入れる。</li>
+        <li><b>空のまま取り出さない</b>：取り出す前に要素があるか確認する。</li>
+        <li><b>組で入れる場合</b>：(優先度, 値) の組は優先度で比べられる。同点のときの順序が答えに効くか確認する。</li>
+        <li><b>全体への加算</b>：全要素に同じ値を足す操作は、オフセットを別に持つと1回で済む（例題のABC212Dの形）。</li>
+        <li><b>計算量</b>：入れる・取り出すは O(log N)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>値段 [5, 1, 8, 3] の商品に、「いちばん高い商品を半額（切り捨て）にする」割引券を2回使う。</p>
+        <div class="table-wrap"><table>
+          <tr><th>操作</th><th>開始</th><th>1回目（8→4）</th><th>2回目（5→2）</th></tr>
+          <tr><th>値段の集合</th><td>{5, 1, 8, 3}</td><td>{5, 1, 4, 3}</td><td>{2, 1, 4, 3}</td></tr>
+          <tr><th>合計</th><td>17</td><td>13</td><td>10</td></tr>
+        </table></div>
+        <p>2回目の対象は、1回目で下がった8ではなく元の5。合計は<span class="num">10</span>。「今の最大」を毎回取り直す必要があるのがヒープの出番。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc141/tasks/abc141_d"><span class="prob">ABC141D - Powerful Discount Tickets</span><span class="pts">400点</span><span class="why">毎回いちばん高い商品に割引券を使う貪欲＋ヒープ。上の例そのもの</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc212/tasks/abc212_d"><span class="prob">ABC212D - Querying Multiset</span><span class="pts">400点</span><span class="why">全体への加算をオフセットで持ち、最小値を取り出す</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson12">← 12 2次元累積和</a><a href="#map">手法一覧</a><a class="next" href="#lesson14">14 Union-Find →</a></nav>
+  </section>
+
+  <!-- 14 Union-Find -->
+  <section class="tech" id="lesson14">
+    <div class="tech-head"><div class="tech-no">14</div><div>
+      <span class="cat-chip">分類5 データ構造</span><h2>Union-Find（素集合データ構造）</h2>
+      <p class="essence">「同じグループか」の判定とグループの合体を、ほぼ定数時間で行う。グラフの連結問題の第一選択。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>頂点uとvは同じ連結成分に属しますか</q>／<q>辺を1本ずつ追加していきます</q>／<q>友達のグループ</q>／<q>クエリがQ個与えられます</q>
+      </div>
+      <ul>
+        <li><b>合体と同一判定が交互に何度も</b>来る。DFS（手法9）で毎回辿り直すと O(Q·(V+E)) になる形。</li>
+        <li>辺の<b>追加だけ</b>で削除がないことが前提。削除が混ざるとこの構造では扱えない（逆順に処理して追加に変える工夫は緑色以降）。</li>
+        <li>向きのある辺の到達可能性には使えない（無向の連結専用）。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="unionfind" tabindex="0" aria-label="Union-Findデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>2点セット</b>：経路圧縮（辿った頂点を根に直接つなぎ直す）と union by size（小さい木を大きい木の下に付ける）。両方でほぼ O(1) になる。</li>
+        <li><b>代表元で比べる</b>：同一判定は「根が同じか」。親が同じかではない。</li>
+        <li><b>グループの大きさ</b>：根にだけ正しい大きさを持つ。大きさが要る問題では、根でない頂点の値を読まない。</li>
+        <li><b>頂点番号</b>：1始まりなら配列はN+1確保する。</li>
+        <li><b>すでに同じグループの合体</b>：何もしない。辺の本数や成分の数を数える問題では、合体が実際に起きたかどうかを返す形にする。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>頂点1〜5が最初は全員別グループ。合体 (1,2)、(3,4)、(2,3) を順に行う。</p>
+        <div class="table-wrap"><table>
+          <tr><th>操作</th><th>開始</th><th>合体(1,2)</th><th>合体(3,4)</th><th>合体(2,3)</th></tr>
+          <tr><th>グループ</th><td>{1}{2}{3}{4}{5}</td><td>{1,2}{3}{4}{5}</td><td>{1,2}{3,4}{5}</td><td>{1,2,3,4}{5}</td></tr>
+        </table></div>
+        <p>この時点で1と4は同じグループ（<span class="num">Yes</span>）、1と5は別（<span class="num">No</span>）。成分の数は5から3回減って2つ。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/atc001/tasks/unionfind_a"><span class="prob">AtCoder Typical Contest 001 B - Union Find</span><span class="pts">入門</span><span class="why">合体と同一判定だけを行う実装確認用の問題</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc157/tasks/abc157_d"><span class="prob">ABC157D - Friend Suggestions</span><span class="pts">400点</span><span class="why">連結成分の大きさから友達候補を引く応用</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson13">← 13 priority_queue</a><a href="#map">手法一覧</a><a class="next" href="#lesson15">15 素数判定と篩 →</a></nav>
+  </section>
+
+  <!-- 15 素数判定と篩 -->
+  <section class="tech" id="lesson15">
+    <div class="tech-head"><div class="tech-no">15</div><div>
+      <span class="cat-chip">分類7 数学</span><h2>素数判定とエラトステネスの篩</h2>
+      <p class="essence">1個の判定は√Nまでの試し割り、範囲内の素数を全部要るなら篩で前計算する。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>N以上の最小の素数を求めてください</q>／<q>区間 [l, r] 内の素数の個数</q>／<q>素数かどうか判定してください</q>／<q>質問がQ個与えられます</q>
+      </div>
+      <ul>
+        <li><b>1個だけ</b>判定するなら試し割り。N = 10<sup>12</sup> でも√N = 10<sup>6</sup> 回程度で終わる。</li>
+        <li><b>範囲内を全部</b>要る、または質問が何度も来るなら、篩で素数の表を先に作る（灰色の<a href="../hui-se-koda/#lesson8">gcd・素数・約数</a>の拡張）。</li>
+        <li>約数は√Nを境にペアになるため、判定は√Nまでで足りる、というのが試し割りの根拠。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="sieve" tabindex="0" aria-label="エラトステネスの篩デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>0と1は素数ではない</b>。2は最小の素数。境界の入力で壊れやすい。</li>
+        <li><span class="trap">試し割りの等号</span>：d×d ≤ n の等号を落とさない。49 = 7×7 のように、平方数は d = √n で割り切れる。</li>
+        <li><b>篩の消し始め</b>：素数pの倍数は p×p から消し始めればよい（それより小さい倍数は、より小さい素数で消えている）。</li>
+        <li><b>範囲の上限</b>：篩の表は上限+1個確保する。質問の最大値まで作る。</li>
+        <li><b>個数の質問</b>：篩の後に累積和（灰色の手法6）を重ねると、区間内の素数の個数が引き算1回で答えられる。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>97が素数かどうか。√97 ≈ 9.8 なので、9以下の素数 2, 3, 5, 7 で割り切れるかだけ見ればよい。</p>
+        <div class="table-wrap"><table>
+          <tr><th>割る数</th><th>2</th><th>3</th><th>5</th><th>7</th></tr>
+          <tr><th>97の余り</th><td>1</td><td>1</td><td>2</td><td>6</td></tr>
+        </table></div>
+        <p>どれでも割り切れないので97は<span class="num">素数</span>。20以下の素数を全部要るなら篩で、残るのは 2, 3, 5, 7, 11, 13, 17, 19 の8個。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc149/tasks/abc149_c"><span class="prob">ABC149C - Next Prime</span><span class="pts">300点</span><span class="why">√Nまでの試し割りで次の素数を探す</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc084/tasks/abc084_d"><span class="prob">ABC084D - 2017-like Number</span><span class="pts">400点</span><span class="why">篩で素数を前計算し、区間内の個数を累積和で答える</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson14">← 14 Union-Find</a><a href="#map">手法一覧</a><a class="next" href="#lesson16">16 GCD / LCM →</a></nav>
+  </section>
+
+  <!-- 16 GCD/LCM -->
+  <section class="tech" id="lesson16">
+    <div class="tech-head"><div class="tech-no">16</div><div>
+      <span class="cat-chip">分類7 数学</span><h2>GCD / LCM（ユークリッドの互除法）</h2>
+      <p class="essence">最大公約数を割り算の余りで高速に求める。最小公倍数は先に割ってから掛ける。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>分数を約分してください</q>／<q>2つの周期が同時に起こる時刻</q>／<q>すべての座標の差の最大公約数</q>／<q>長方形を正方形で敷き詰める</q>
+      </div>
+      <ul>
+        <li>共通の約数・周期の一致・等分できる最大の単位が聞かれている。灰色の<a href="../hui-se-koda/#lesson8">gcdの基本</a>を、問題の部品として使う段階。</li>
+        <li>複数の数のgcdは、2つずつ順に取ればよい：gcd(a, b, c) = gcd(gcd(a, b), c)。</li>
+        <li>「差すべてのgcdが答えになる」形（等間隔に並べる問題）は茶色の典型。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="gcdlcm" tabindex="0" aria-label="GCDとLCMデモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">LCMは先に割る</span>：lcm(a, b) = a / gcd(a, b) × b。a × b を先に計算するとオーバーフローしやすい。</li>
+        <li><b>0の扱い</b>：gcd(0, x) = x。初期値を0にして順にgcdを取ると、複数個のgcdがそのまま書ける。</li>
+        <li><b>負の数</b>：絶対値を取ってから計算する。座標の差は負になりうる。</li>
+        <li><b>計算量</b>：割り算の回数は O(log min(a, b))。値が急速に小さくなる。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>gcd(48, 18) と lcm(48, 18) を求める。</p>
+        <div class="table-wrap"><table>
+          <tr><th>割り算</th><th>48 = 18×2 + 12</th><th>18 = 12×1 + 6</th><th>12 = 6×2 + 0</th></tr>
+          <tr><th>組の置き換え</th><td>gcd(18, 12)</td><td>gcd(12, 6)</td><td>gcd(6, 0) → 終了</td></tr>
+        </table></div>
+        <p>gcdは<span class="num">6</span>、lcmは 48 / 6 × 18 = <span class="num">144</span>。48 = 6×8、18 = 6×3 で、8と3は互いに素になっている。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc109/tasks/abc109_c"><span class="prob">ABC109C - Skip</span><span class="pts">300点</span><span class="why">座標の差すべてのGCDが答えになる</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc162/tasks/abc162_c"><span class="prob">ABC162C - Sum of gcd of Tuples (Easy)</span><span class="pts">300点</span><span class="why">三つ組を全列挙してGCDの和を取る</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson15">← 15 素数判定と篩</a><a href="#map">手法一覧</a><a class="next" href="#lesson17">17 素因数分解 →</a></nav>
+  </section>
+
+  <!-- 17 素因数分解 -->
+  <section class="tech" id="lesson17">
+    <div class="tech-head"><div class="tech-no">17</div><div>
+      <span class="cat-chip">分類7 数学</span><h2>素因数分解</h2>
+      <p class="essence">√Nまでの試し割りで「素数 → 指数」の組を作る。約数の個数・平方数判定はここから導ける。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>約数の個数を求めてください</q>／<q>平方数かどうか判定してください</q>／<q>異なる素因数の個数</q>／<q>N!に含まれる素因数の個数</q>
+      </div>
+      <ul>
+        <li>数の<b>素因数の構造</b>（どの素数が何回掛かっているか）が答えに効く問題。</li>
+        <li>約数の個数は指数+1の積、平方数は「全指数が偶数」、と指数の組から機械的に出る。</li>
+        <li>1個の分解は O(√N)。大量の数を高速に分解する版（篩ベース）は緑〜水色で再登場する。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="factorize" tabindex="0" aria-label="素因数分解デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>残った1より大きい数は素因数</b>：√Nまで割り終えて残りが1より大きければ、それ自体が素数で指数1。数え落としやすい。</li>
+        <li><b>割る範囲は縮む</b>：割り切るたびに残りが小さくなるので、d×d ≤ 残り の間だけ回せばよい。</li>
+        <li><b>元のNを壊さない</b>：分解で割っていく変数と、元の値は分けて持つ（答えの検算や約数列挙で使う場合）。</li>
+        <li><b>N = 1</b>：素因数は空。約数の個数は1で、指数の積の式でも空の積 = 1 として合う。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>360を素因数分解する。2で割り続けると 360 → 180 → 90 → 45（3回）、3で割ると 45 → 15 → 5（2回）、残り5は素数。</p>
+        <div class="table-wrap"><table>
+          <tr><th>素数</th><th>2</th><th>3</th><th>5</th></tr>
+          <tr><th>指数</th><td>3</td><td>2</td><td>1</td></tr>
+        </table></div>
+        <p>360 = 2<sup>3</sup> × 3<sup>2</sup> × 5。約数の個数は (3+1)(2+1)(1+1) = <span class="num">24個</span>。指数に奇数（3と1）があるので平方数ではない。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc142/tasks/abc142_d"><span class="prob">ABC142D - Disjoint Set of Common Divisors</span><span class="pts">400点</span><span class="why">GCDを素因数分解し、異なる素因数の個数を数える</span></a></li>
+        <li><a href="https://atcoder.jp/contests/abc057/tasks/abc057_c"><span class="prob">ABC057C - Digits in Multiplication</span><span class="pts">300点</span><span class="why">√Nまでの試し割りで約数ペアを列挙する</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson16">← 16 GCD / LCM</a><a href="#map">手法一覧</a><a class="next" href="#lesson18">18 約数の列挙 →</a></nav>
+  </section>
+
+  <!-- 18 約数の列挙 -->
+  <section class="tech" id="lesson18">
+    <div class="tech-head"><div class="tech-no">18</div><div>
+      <span class="cat-chip">分類7 数学</span><h2>約数の列挙</h2>
+      <p class="essence">dが約数ならN/dも約数というペア構造を使い、√Nまでの試し割りで約数を全部集める。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>Nの約数をすべて出力してください</q>／<q>約数の和を求めてください</q>／<q>a × b = N となる組</q>／<q>1 ≤ N ≤ 10<sup>12</sup></q>
+      </div>
+      <ul>
+        <li>約数そのもの（個数だけでなく値）が要る問題。個数だけなら素因数分解（手法17）の指数から出る。</li>
+        <li>Nが10<sup>12</sup>級でも√N = 10<sup>6</sup> 回の試し割りで済む。Nまで全部割る書き方は間に合わない。</li>
+        <li>「積がNになる2数の組」も約数ペアの列挙として読める。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="divisors" tabindex="0" aria-label="約数の列挙デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><span class="trap">平方数の二重数え</span>：d×d = N のとき約数は1個だけ。ペアの相方を足す前に d ≠ N/d を確認する。</li>
+        <li><b>順序</b>：小さい約数は昇順、相方は降順に集まる。昇順で出力する問題では、集めてからソートするか、相方を逆順に並べる。</li>
+        <li><b>等号</b>：d×d ≤ N の等号を落とすと、平方数の√N自体を数え漏らす。</li>
+        <li><b>計算量</b>：O(√N)。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>36の約数を、d = 1〜6（√36 = 6）まで試して集める。</p>
+        <div class="table-wrap"><table>
+          <tr><th>d</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+          <tr><th>相方 36/d</th><td>36</td><td>18</td><td>12</td><td>9</td><td>割り切れない</td><td>6（自分自身）</td></tr>
+        </table></div>
+        <p>約数は 1, 2, 3, 4, 6, 9, 12, 18, 36 の<span class="num">9個</span>。素因数分解 36 = 2<sup>2</sup>×3<sup>2</sup> から (2+1)(2+1) = 9 とも一致する。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc180/tasks/abc180_c"><span class="prob">ABC180C - Cream puff</span><span class="pts">300点</span><span class="why">約数をペアで列挙する原型</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson17">← 17 素因数分解</a><a href="#map">手法一覧</a><a class="next" href="#lesson19">19 modの基本演算 →</a></nav>
+  </section>
+
+  <!-- 19 modの基本演算 -->
+  <section class="tech" id="lesson19">
+    <div class="tech-head"><div class="tech-no">19</div><div>
+      <span class="cat-chip">分類7 数学</span><h2>modの基本演算</h2>
+      <p class="essence">答えを10<sup>9</sup>+7などで割った余りで求める問題の基本。足し算・掛け算のたびに余りを取る。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>答えを 10<sup>9</sup>+7 で割った余りを求めてください</q>／<q>方法の数を 998244353 で割った余り</q>／<q>答えが非常に大きくなる場合があります</q>
+      </div>
+      <ul>
+        <li>数え上げ（DPの方法の数など）で、答えそのものは巨大になるが<b>余りだけ</b>聞かれている。</li>
+        <li>足し算・引き算・掛け算は、途中で余りを取っても最終結果の余りは変わらない。だから各演算のたびに余りを取って数を小さく保つ。</li>
+        <li><span class="trap">割り算はそのままできない</span>：余りの世界での割り算には逆元が要る（緑色で扱う）。割り算が出てきたら、式変形で掛け算に直せないか先に考える。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="mod" tabindex="0" aria-label="modの基本演算デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>引き算は負になる</b>：(a − b) % MOD が負になったら MOD を足す。言語によって負の余りが返る。</li>
+        <li><b>掛け算の型</b>：MOD ≈ 10<sup>9</sup> 同士の積は約10<sup>18</sup>で、long long（約9.2×10<sup>18</sup>）に収まるがintには収まらない。掛ける前に型を広げる。</li>
+        <li><b>余りを取る頻度</b>：足し算だけなら何回か溜めてもよいが、溢れる前に取る。毎回取るのが安全で、計算量も問題にならない。</li>
+        <li><b>MODの値</b>：10<sup>9</sup>+7 と 998244353 が頻出。問題文の値をそのまま使う（取り違えが典型的なWA）。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>MOD = 10 として、(7 + 8) × 6 − 5 の余りを求める。途中で余りを取っても結果は同じ。</p>
+        <div class="table-wrap"><table>
+          <tr><th>計算</th><th>そのまま</th><th>途中で余りを取る</th></tr>
+          <tr><th>7 + 8</th><td>15</td><td>15 % 10 = 5</td></tr>
+          <tr><th>× 6</th><td>90</td><td>5 × 6 = 30 → 0</td></tr>
+          <tr><th>− 5</th><td>85 → 余り5</td><td>0 − 5 = −5 → +10 して5</td></tr>
+        </table></div>
+        <p>どちらも余りは<span class="num">5</span>。引き算で負になったらMODを足して戻すのが要点。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc129/tasks/abc129_c"><span class="prob">ABC129C - Typical Stairs</span><span class="pts">300点</span><span class="why">DPの答えをmodで求める原型</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson18">← 18 約数の列挙</a><a href="#map">手法一覧</a><a class="next" href="#lesson20">20 マンハッタン距離 →</a></nav>
+  </section>
+
+  <!-- 20 マンハッタン距離 -->
+  <section class="tech" id="lesson20">
+    <div class="tech-head"><div class="tech-no">20</div><div>
+      <span class="cat-chip">分類8 幾何</span><h2>マンハッタン距離と座標の扱い</h2>
+      <p class="essence">格子上の移動距離は |dx| + |dy| で決まる。座標の差・偶奇・到達可能性を整数のまま判定する。</p>
+    </div></div>
+    <div class="part"><div class="part-head"><span class="p-no">1</span><h3>見分け方</h3></div>
+      <div class="quote"><span class="q-lbl">問題文の断片</span>
+        <q>上下左右に1マスずつ移動できます</q>／<q>時刻tに点 (x, y) にいることができますか</q>／<q>マンハッタン距離がK以下である点</q>
+      </div>
+      <ul>
+        <li>障害物なしの格子移動なら、最少手数は探索（手法8）なしで <b>|x<sub>1</sub>−x<sub>2</sub>| + |y<sub>1</sub>−y<sub>2</sub>|</b> と式で決まる。灰色の<a href="../hui-se-koda/#lesson9">距離計算</a>の応用。</li>
+        <li>「ちょうどK回で到達できるか」は、距離 ≤ K かつ (K − 距離) が偶数、の2条件。</li>
+        <li>障害物がある盤面では式では決まらず、BFS（手法8）に戻る。障害物の有無が分かれ目。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">2</span><h3>触って理解</h3></div>
+      <div class="demo" data-demo="manhattan" tabindex="0" aria-label="マンハッタン距離デモ。左右キーでステップを進められます">
+        <div class="stage"></div><p class="caption" aria-live="polite"></p>
+        <div class="controls"><button class="btn ghost prev" type="button">← 戻る</button><span class="step-count"></span><button class="btn next" type="button">進む →</button></div>
+        <p class="keys">この枠を選んでから ← / → キーでも進められる</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">3</span><h3>実装の注意点</h3></div>
+      <ul>
+        <li><b>到達判定は2条件</b>：距離 ≤ 時間だけでは足りず、余りの偶奇まで見る。余った手数は往復で消費できる。</li>
+        <li><b>座標と添字の混同</b>：座標 (x, y) と盤面の [行][列] は向きが逆になりやすい。どちらで持つか決めてから書く。</li>
+        <li><b>絶対値を忘れない</b>：差は向きによって負になる。距離は常に正。</li>
+        <li><b>型</b>：座標が ±10<sup>9</sup> なら距離は最大4×10<sup>9</sup>でintを超える。long long で持つ。</li>
+        <li><b>複数区間の到達判定</b>：時刻と座標の組が複数ある問題では、区間ごとに距離と時間差で判定し、1つでも不可能なら全体が不可能。</li>
+      </ul>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">4</span><h3>簡単な例</h3></div>
+      <div class="example">
+        <p>点A(1, 2)から点B(4, 6)へ。差は dx = |4−1| = 3、dy = |6−2| = 4 で、マンハッタン距離は 3 + 4 = <span class="num">7</span>。</p>
+        <div class="table-wrap"><table>
+          <tr><th>移動回数K</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+          <tr><th>判定</th><td>距離7 &gt; 6 で不可</td><td>ちょうど到達</td><td>余り1が奇数で不可</td><td>余り2が偶数で到達可</td></tr>
+        </table></div>
+        <p>K = 9 なら余った2手を行って戻る往復で消費できるので、ちょうど9回でBにいることができる。</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-head"><span class="p-no">5</span><h3>例題</h3></div>
+      <ul class="probs">
+        <li><a href="https://atcoder.jp/contests/abc086/tasks/arc089_a"><span class="prob">ABC086C - Traveling</span><span class="pts">300点</span><span class="why">マンハッタン距離と偶奇で到達できるか判定する代表問題</span></a></li>
+      </ul>
+    </div>
+    <nav class="tech-nav" aria-label="手法移動"><a href="#lesson19">← 19 modの基本演算</a><a href="#map">手法一覧</a></nav>
+  </section>
+
+  <div class="next-color">
+    <p>茶色の20手法が揃ったら、次は<b>緑色（800–1199）</b>。答えで二分探索・ダイクストラ法・区間DPなどが加わる。</p>
+    <a href="../lu-se-koda/">緑色コーダーへ →</a>
+  </div>
+
+  <footer>
+    <p>例題リンクはAtCoderの問題ページ（外部サイト）。点数はABCの配点の目安。</p>
+  </footer>
+
 </div>
+
 <script>
 (function(){
   "use strict";
-  var DEMOS = {"d1": [["2 5 8 10", "ロープ [2,5,8,10] から長さ x を3本切り出せるか？", "答え x を直接探す代わりに、「x で可能か」を判定する。x が小さいほど可能、大きいほど不可能という単調性がある。"], ["2 5 8 !10", "x=6：切り出せる本数 = 0+0+1+1 = 2 本 → 不可能", "判定は各ロープについて floor(len/x) を足すだけ。2本しか取れないので、答えは6未満。"], ["2 5 !8 10", "x=3：0+1+2+3 = 6 本 → 可能", "3では可能。答えは3以上6未満のどこか。範囲を半分ずつ狭める。"], ["2 5 8 10", "x=4：0+1+2+2 = 5 本 → 可能／x=5：0+1+1+2 = 4 本 → 可能", "4も5も可能。可能な側の下限が上がっていく。"], ["+2 +5 +8 +10", "答え x=5（5で4本、6で2本）", "境界は5と6の間。判定を約log(範囲)回呼ぶだけで答えが決まる。"]], "d2": [["3 5 2 7", "品物 [3,5,2,7] から和がちょうど8になる選び方を数える", "4個なら選び方は2⁴=16通り。整数 mask の各ビットが「選ぶ/選ばない」に対応する。"], ["+3 .5 +2 .7", "mask=0101（3と2を選ぶ）：和=5 → 違う", "ビットが立っている品物だけ足す。"], ["+3 +5 .2 .7", "mask=0011（3と5）：和=8 → 数える", "条件に合ったので個数を1増やす。"], [".3 .5 +2 .7", "mask を全部回すと、合うのは (3,5) と (1つも…ではなく) (2,? ) …", "16通り全部を機械的に試せば、見落としがない。"], ["+3 +5 +2 +7", "答え：(3,5) の1通りだけ（他は 3+2+7=12, 5+2+7=14, …）", "N=20でも約100万通り。1通りあたりの判定が軽ければ十分間に合う。"]], "d3": [["A B C D", "4都市の訪問順は 4! = 24通り", "順列を全部生成して、経路長を計算し最小を取る。"], ["!A !B .C .D", "A→B→C→D：2+1+3 = 6", "1通り目の経路長。"], ["!A !C .B .D", "A→C→B→D：5+1+1 = 7", "順序が変わると総距離も変わる。"], ["+A +B +D +C", "A→B→D→C：2+4+3 = 9／最小は A→B→C→D の6", "24通り全部見れば最小が確定する。N=8でも40320通りで軽い。"]], "d4": [["1-3 2-5 4-6 5-7", "区間 [1,3),[2,5),[4,6),[5,7) から重ならない最大個数", "終了時刻が早い順に並べるのが鍵。"], ["+1-3 .2-5 .4-6 .5-7", "終了順：[1,3) を採用（現在時刻=3）", "一番早く終わるものを取ると、残りの自由度が最大になる。"], ["+1-3 -2-5 !4-6 .5-7", "[2,5) は開始2&lt;3 で重なるので捨てる。[4,6) を採用（現在時刻=6）", "採用した区間の終了時刻より前に始まるものは全部捨てる。"], ["+1-3 .2-5 +4-6 -5-7", "[5,7) は開始5&lt;6 で捨てる。答え=2個", "開始順に取ると [2,5) を取って1個で終わる反例になる。終了順が正しい。"]], "d5": [["8 3 5", "要素 [8,3,5]、最大を半分にする操作を3回", "毎回最大を探すのを、優先度付きキュー（ヒープ）に任せる。"], ["!4 3 5", "1回目：最大8 → 4。集合は {4,3,5}", "取り出して加工して戻す。"], ["4 3 !2", "2回目：最大5 → 2。集合は {4,3,2}", "次に大きいものが自動で先頭に来る。"], ["!2 3 2", "3回目：最大4 → 2。合計 = 2+3+2 = 7", "1回の操作は O(log N)。K=10⁵ でも余裕。"]], "d6": [["1 ? ? ? ?", "dp[i]=i段目への登り方。dp[0]=1（何もしない）", "小さい i から順に表を埋める。"], ["1 1 ? ? ?", "dp[1]=dp[0]=1", "1段目へは1段登る1通り。"], ["1 1 2 ? ?", "dp[2]=dp[1]+dp[0]=1+1=2", "2段目へは「1段目から1段」か「0段目から2段」。"], ["1 1 2 3 5", "dp[3]=dp[2]+dp[1]=3、dp[4]=dp[3]+dp[2]=5", "漸化式 dp[i]=dp[i−1]+dp[i−2]。表を1回埋めるだけで答えが出る。"]], "d7": [["0 0 0 0 0 0", "品物 (重さ3,価値4),(4,5),(5,6)、容量5。dp[c]=容量cでの最大価値", "容量を横軸にした表を、品物ごとに更新する。"], ["0 0 0 4 4 4", "品物1 (3,4) を入れた場合を反映", "dp[3..5]=4。"], ["0 0 0 4 5 5", "品物2 (4,5)：dp[4]=max(4, 0+5)=5、dp[5]=max(4,0+5)=5", "入れる場合は dp[c−重さ]+価値 と比べる。"], ["0 0 0 4 5 6", "品物3 (5,6)：dp[5]=max(5,6)=6。答え=6", "更新は容量の大きい方から行うと、同じ品物を2回使う事故を防げる（1次元化の要）。"]], "d8": [["S . .", "3×3迷路。S=(0,0)、壁は中央、G=(2,2)", "距離の小さい順にマスを広げていく。キューを使う。"], ["+0 !1 .", "距離1のマスをキューへ", "S の隣2マスが距離1。"], ["+0 +1 !2", "距離2へ広がる", "一度距離が確定したマスは二度と更新しない（最初に着いたのが最短）。"], ["+0 +1 +2", "G までの距離が確定", "全マスを1回ずつ処理するので O(HW)。"]], "d9": [["# # .", "盤面の # を上下左右でつながった塊として数える", "未訪問の # を見つけたら、そこから DFS で塊全体を塗る。"], ["+1 +1 .", "1つ目の塊を全部訪問済みにした。島の数=1", "塊の中は再帰（またはスタック）で辿る。"], [". . #", "次の未訪問 # から2つ目の塊へ", "盤面全体を走査し、未訪問の # のたびに島の数を増やす。"], ["+1 +1 +2", "答え=2島", "各マスは1回だけ処理されるので O(HW)。"]], "d10": [["0 1 2 3", "4頂点、最初は全員バラバラ（親は自分）", "各グループの代表（根）を辿ることで所属を判定する。"], ["+0-1 2 3", "辺0-1を追加：{0,1},{2},{3}", "根同士をくっつける（union）。"], ["+0-1 +2-3", "辺2-3を追加：{0,1},{2,3}", "find(0)≠find(2) なので 0 と 2 は別グループ。"], ["+0-1-2-3", "辺1-2を追加：全員同じグループ", "経路圧縮で、辿った頂点の親を根に付け替える。以後の find がほぼ O(1) になる。"]], "d11": [["0 0 0 0 0", "長さ5の配列に [1,3] へ+2、[2,4] へ+1 する", "区間全体を塗る代わりに、差分配列の端点だけ記録する。"], [". !2 . . −2 .", "[1,3]+2：diff[1]+=2、diff[4]−=2", "右端の「次」に打ち消しを置くのが要点。"], [". 2 !1 . −2 −1", "[2,4]+1：diff[2]+=1、diff[5]−=1", "diff の長さは N+1 必要。"], ["0 2 3 3 1", "diff を累積和すると [0,2,3,3,1] が答え", "操作1回が O(1)、最後の累積が O(N)。全体 O(N+Q)。"]], "d12": [["100 5 100 42", "値 [100,5,100,42] を圧縮する", "ソートして重複を除くと [5,42,100]。"], ["!2 .0 .2 .1", "100→2、5→0、42→1（0始まりの順位）", "二分探索（lower_bound）で各値の順位を引く。"], ["2 0 2 1", "圧縮後 [2,0,2,1]。大小関係と等号は保たれる", "値の差（100−42=58）は失われる。差が要る問題では使えない。"]], "d13": [["a a b b b a", "文字列 aabbba を塊に分ける", "左から見て、文字が変わる場所で切る。"], ["+a2 +b3 +a1", "塊は (a,2),(b,3),(a,1) の3つ", "各塊の文字と長さだけ持てば、多くの操作が塊単位で書ける。"], ["a2 b3 a1", "「a を含む部分文字列の数」= 全部分文字列21 − aを含まない部分文字列", "補集合で数える型。b の塊の中だけの部分文字列は 3×4/2=6 通り。"], ["+a2 +b3 +a1", "答え = 21−6 = 15通り", "直接数えるより「含まない」を引く方が簡単なことが多い。"]], "d14": [["3^1=3", "3^13 mod 100 を求める", "指数を2進数で見る：13=8+4+1。"], ["3^2=9 3^4=81", "二乗を繰り返して 3^1,3^2,3^4,3^8 を作る", "各ステップで mod を取るので数が爆発しない。"], ["3^8=6561→61", "3^8 mod 100 = 61", "必要な冪だけ掛け合わせる。"], ["+61×81×3", "61×81=4941→41、41×3=123→23。答え23", "掛け算の回数は指数のビット数だけ（約log N回）。"]], "d15": [["36", "36の約数を全部挙げる", "約数は √36=6 を境に対になる。"], ["1 2 3 4 6", "6以下で割れるのは 1,2,3,4,6", "i=1..6 を試すだけで十分。"], ["+1-36 +2-18 +3-12 +4-9 +6-6", "対になる相手は 36,18,12,9,6。約数は9個", "6×6 のように平方数のとき、対が重なるので二重に数えない。"], ["2 3 5 7 11", "篩：2の倍数、3の倍数…を消すと素数が残る", "10⁶以下の素数を全部欲しいときは篩が O(N log log N) で速い。"]], "d16": [["A(0,0) B(4,0) C(1,3)", "AB=(4,0)、AC=(1,3)", "外積 AB×AC = 4×3 − 0×1 = 12。"], ["+正", "外積が正 → C は AB の左側", "符号だけで判定でき、角度計算が要らない。"], ["A(0,0) B(4,0) C(1,-2)", "C=(1,−2) なら外積 = 4×(−2) = −8 で右側", "0 なら一直線上。3つの場合が符号で分かれる。"]], "d17": [["0→1→2→3→1", "移動先が決まっているグラフを辿る", "状態は頂点だけ。頂点数 N なら N+1 回以内に繰り返しが起きる。"], ["+1 2 3", "周期は 1→2→3→1 の長さ3", "最初に繰り返した位置から周期が始まる（前周期がある場合もある）。"], ["K=10^18", "周期に入るまでの歩数と、周期内の位置を割り算で求める", "K を1回ずつ回す代わりに、周期の長さで割った余りだけ進める。"]]};
-  function cellsRow(spec){
-    if(!spec) return '';
-    var h='<div class="cells">';
-    spec.split(' ').forEach(function(tok){
-      var cls='', v=tok;
-      if(tok[0]==='!'){cls='on';v=tok.slice(1);}
-      else if(tok[0]==='+'){cls='hit';v=tok.slice(1);}
-      else if(tok[0]==='-'){cls='miss';v=tok.slice(1);}
-      else if(tok[0]==='.'){cls='dim';v=tok.slice(1);}
-      var sub='';
-      var p=v.indexOf('|');
-      if(p>=0){sub=v.slice(p+1);v=v.slice(0,p);}
-      h+='<span class="cell '+cls+'">'+v+(sub?'<small>'+sub+'</small>':'')+'</span>';
+  function cellsRow(label, items){
+    var h = '<div class="cells">';
+    if(label) h += '<span class="row-lbl">' + label + '</span>';
+    items.forEach(function(it){
+      h += '<span class="cell' + (it.cls ? ' ' + it.cls : '') + '">' + it.v +
+           (it.sub ? '<small>' + it.sub + '</small>' : '') + '</span>';
     });
-    return h+'</div>';
+    return h + '</div>';
   }
-  document.querySelectorAll('.demo[data-demo]').forEach(function(box){
-    var steps=DEMOS[box.getAttribute('data-demo')];
-    var stage=box.querySelector('.stage'),caption=box.querySelector('.caption'),count=box.querySelector('.step-count');
-    var prev=box.querySelector('.prev'),next=box.querySelector('.next'),idx=0;
-    function render(){
-      var s=steps[idx];
-      stage.innerHTML=cellsRow(s[0])+'<div class="readout">'+s[1]+'</div>';
-      caption.textContent=s[2];
-      count.textContent=(idx+1)+' / '+steps.length;
-      prev.disabled=idx===0; next.disabled=idx===steps.length-1;
-      next.textContent=idx===steps.length-1?'おわり':'進む →';
+  function readout(t){ return '<div class="readout">' + t + '</div>'; }
+  function boardHtml(rows, W, mark){
+    var h = '<div class="board" style="grid-template-columns:repeat(' + W + ',1fr)">';
+    rows.forEach(function(row, r){
+      row.forEach(function(v, c){
+        var cls = 'gcell' + (mark ? mark(r, c, v) : '');
+        h += '<span class="' + cls + '">' + v + '</span>';
+      });
+    });
+    return h + '</div>';
+  }
+
+  /* 1 bit全探索 */
+  function demoBit(){
+    var items = [[2,3],[3,4],[4,5]], cap = 7, steps = [], best = 0;
+    steps.push({ html: cellsRow('', items.map(function(it,i){ return {v:'品'+(i+1), sub:'重'+it[0]+' 価'+it[1]}; })) +
+                       readout('容量7以下で価値最大の選び方を、8通り全部試す'),
+      text: '品物3個の選び方は2³ = 8通り。maskの各ビットが「その品物を選ぶか」を表す。' });
+    for(var mask = 0; mask < 8; mask++){
+      var w = 0, v = 0;
+      items.forEach(function(it, i){ if(mask >> i & 1){ w += it[0]; v += it[1]; } });
+      var ok = w <= cap;
+      if(ok && v > best) best = v;
+      var bits = ('00' + mask.toString(2)).slice(-3);
+      steps.push({ html: cellsRow('mask', items.map(function(it, i){
+                     var on = (mask >> i & 1) === 1;
+                     return { v: on ? '選ぶ' : '—', sub: '品' + (i+1), cls: on ? (ok ? 'hit' : 'miss') : 'dim' };
+                   })) + readout('mask = ' + bits + '　重さ = ' + w + '　価値 = ' + v +
+                                 (ok ? '　容量内（最大候補 = ' + best + '）' : '　容量7を超えるので除外')),
+        text: ok ? '重さ' + w + 'は容量内。価値' + v + 'を最大候補と比べる。'
+                 : '重さ' + w + 'が容量7を超えるので、この選び方は除外する。' });
     }
-    prev.addEventListener('click',function(){if(idx>0){idx--;render();}});
-    next.addEventListener('click',function(){if(idx<steps.length-1){idx++;render();}});
-    box.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'&&idx<steps.length-1){e.preventDefault();idx++;render();}
-      if(e.key==='ArrowLeft'&&idx>0){e.preventDefault();idx--;render();}
+    steps.push({ html: readout('答え：価値の最大 = 9（品2 + 品3、重さ7）'),
+      text: '8通り全部を試して最大は9。候補数が2^Nに収まる範囲なら、この「全部試す」が一番確実。' });
+    return steps;
+  }
+
+  /* 2 順列全探索 */
+  function demoPerm(){
+    var pts = { A:[0,0], B:[3,0], C:[3,4] };
+    var perms = [['A','B','C'],['A','C','B'],['B','A','C'],['B','C','A'],['C','A','B'],['C','B','A']];
+    var steps = [{ html: readout('A(0,0)　B(3,0)　C(3,4)　訪問順6通りの経路長を比べる'),
+      text: '町3個の訪問順は3! = 6通り。順序が変わると経路長が変わるので、並び順そのものが候補になる。' }];
+    var best = 99;
+    perms.forEach(function(p){
+      var d = 0, parts = [];
+      for(var i = 0; i < 2; i++){
+        var seg = Math.abs(pts[p[i]][0]-pts[p[i+1]][0]) + Math.abs(pts[p[i]][1]-pts[p[i+1]][1]);
+        d += seg; parts.push(p[i] + '→' + p[i+1] + ' = ' + seg);
+      }
+      if(d < best) best = d;
+      steps.push({ html: cellsRow('', p.map(function(t){ return {v:t}; })) +
+                         readout(parts.join('　') + '　合計 = ' + d + '（最小候補 = ' + best + '）'),
+        text: p.join('→') + ' の経路長は' + d + '。最小候補と比べて更新する。' });
+    });
+    steps.push({ html: readout('答え：最短の経路長 = 7（ABC と CBA）'),
+      text: '6通り全部を試して最小は7。逆順は同じ長さになるので、出発点を固定すれば調べるのは半分で済む。' });
+    return steps;
+  }
+
+  /* 3 二分探索 */
+  function demoBinary(){
+    var a = [3,7,11,18,25,34,47], x = 20;
+    function row(lo, hi, mid){
+      return cellsRow('a =', a.map(function(v, i){
+        var cls = '';
+        if(i === mid) cls = v >= x ? 'hit' : 'miss';
+        else if(i <= lo || i >= hi) cls = 'dim';
+        return { v: v, sub: 'a[' + i + ']', cls: cls };
+      }));
+    }
+    return [
+      { html: row(-1, 7, -1) + readout('20以上の最小の要素を探す　lo = −1（満たさない側）　hi = 7（満たす側）'),
+        text: 'loは「20未満と分かっている位置」、hiは「20以上と分かっている位置」。最初は両端の外側の番兵に置く。' },
+      { html: row(-1, 7, 3) + readout('mid = 3　a[3] = 18 < 20　→　lo = 3'),
+        text: '真ん中の18は20未満。答えはこれより右にあるので、loを3まで進める。左半分はもう見ない。' },
+      { html: row(3, 7, 5) + readout('mid = 5　a[5] = 34 ≥ 20　→　hi = 5'),
+        text: '34は20以上。答えはこれより左か、ここ自体。hiを5まで戻す。' },
+      { html: row(3, 5, 4) + readout('mid = 4　a[4] = 25 ≥ 20　→　hi = 4'),
+        text: '25も20以上。hiを4まで戻すと、hi − lo = 1 になって境界が確定する。' },
+      { html: row(3, 4, 4) + readout('答え：a[4] = 25（20以上の最小）'),
+        text: '7要素を3回の判定で絞れた。範囲が半分ずつ減るので、10⁵要素でも約17回で終わる。' }
+    ];
+  }
+
+  /* 4 しゃくとり法 */
+  function demoTwoPointer(){
+    var a = [2,1,1,3,2], K = 5, steps = [];
+    steps.push({ html: cellsRow('a =', a.map(function(v){ return {v:v}; })) +
+                       readout('和が5以下の連続区間の個数を数える'),
+      text: '右端を1つずつ伸ばし、その右端で終わる区間を数える。要素が全部正なので、左端を進めれば和は必ず減る。' });
+    var l = 0, sum = 0, total = 0;
+    for(var r = 0; r < a.length; r++){
+      sum += a[r];
+      var moved = false;
+      while(sum > K){ sum -= a[l]; l++; moved = true; }
+      var cnt = r - l + 1;
+      total += cnt;
+      steps.push({ html: cellsRow('a =', a.map(function(v, i){
+                     return { v: v, sub: '[' + i + ']', cls: (i >= l && i <= r) ? 'on' : 'dim' };
+                   })) + readout('区間 [' + l + ', ' + r + ']　和 = ' + sum +
+                                 '　この右端で終わる区間 = ' + cnt + '個　合計 = ' + total),
+        text: moved ? '右端を伸ばしたら和が5を超えたので、左端を進めて和を5以下に戻した。左端は後戻りしない。'
+                    : '和は' + sum + 'で5以下。左端が' + l + 'から' + r + 'までの' + cnt + '個の区間が、すべて条件を満たす。' });
+    }
+    steps.push({ html: readout('答え：和が5以下の区間は 11個'),
+      text: '右端も左端も前にだけ進むので、全体で O(N)。負の数が混ざると「左端を進めれば和が減る」が崩れて使えない。' });
+    return steps;
+  }
+
+  /* 5 区間スケジューリング */
+  function demoInterval(){
+    var iv = [[1,3],[2,4],[3,5],[4,6],[5,7]];
+    function row(state){
+      return readout(iv.map(function(p, i){
+        var mark = state[i] === 'pick' ? '●選ぶ' : state[i] === 'skip' ? '×重なる' : '　';
+        return '[' + p[0] + ',' + p[1] + '] ' + mark;
+      }).join('<br>'));
+    }
+    return [
+      { html: row([]) + readout('終了時刻の早い順に並べた（この並びのまま）'),
+        text: '区間5個から重ならない最大個数を選ぶ。まず終了時刻の早い順にソートする。開始時刻順ではないのが要点。' },
+      { html: row(['pick']) + readout('[1,3] を選ぶ　最後に選んだ終了時刻 = 3'),
+        text: '最も早く終わる [1,3] を選ぶ。早く終わるほど、後ろに残る余地が大きい。' },
+      { html: row(['pick','skip']) + readout('[2,4] は開始2 < 3 で重なる　→　見送る'),
+        text: '[2,4] は選んだ区間と重なるので見送る。' },
+      { html: row(['pick','skip','pick']) + readout('[3,5] は開始3 ≥ 3 で重ならない　→　選ぶ（終了 = 5）'),
+        text: '端が接する場合は重ならないとして選べる。この扱いは問題文の定義で確認する。' },
+      { html: row(['pick','skip','pick','skip','pick']) + readout('[4,6] は重なるので見送り、[5,7] を選ぶ　合計3個'),
+        text: '選べたのは3個。最適解の最初の区間を最も早く終わる区間に交換しても悪くならない、という交換論法で最適性が言える。' }
+    ];
+  }
+
+  /* 6 ナップサックDP */
+  function demoKnapsack(){
+    var items = [[2,3],[3,4],[4,5]], W = 7, dp = [0,0,0,0,0,0,0,0], steps = [];
+    function row(){
+      return cellsRow('dp', dp.map(function(v, w){ return { v: v, sub: '容量' + w }; }));
+    }
+    steps.push({ html: row() + readout('dp[w] = 容量w以下で得られる価値の最大　品物は (重2,価3) (重3,価4) (重4,価5)'),
+      text: '状態は容量0〜7の8個。品物を1個ずつ検討して表を更新する。最初は何も入れていないので全部0。' });
+    items.forEach(function(it, idx){
+      for(var w = W; w >= it[0]; w--) dp[w] = Math.max(dp[w], dp[w - it[0]] + it[1]);
+      steps.push({ html: row() + readout('品' + (idx+1) + '（重さ' + it[0] + '、価値' + it[1] + '）を検討した後の表'),
+        text: '容量を大きい方から更新する。小さい方から更新すると、同じ品物を何度も使ってしまう。' });
+    });
+    steps.push({ html: row() + readout('答え：dp[7] = 9'),
+      text: '容量7での価値最大は9（品2＋品3）。bit全探索（手法1）と同じ答えを、状態8個の表で出した。' });
+    return steps;
+  }
+
+  /* 7 隣接リスト */
+  function demoAdjacency(){
+    var edges = [[1,2],[2,3],[1,4]];
+    function stage(n){
+      var adj = {1:[],2:[],3:[],4:[]};
+      for(var i = 0; i < n; i++){ adj[edges[i][0]].push(edges[i][1]); adj[edges[i][1]].push(edges[i][0]); }
+      return readout([1,2,3,4].map(function(v){
+        return '頂点' + v + ' → [' + adj[v].join(', ') + ']';
+      }).join('<br>'));
+    }
+    return [
+      { html: stage(0) + readout('頂点4個、辺は 1−2、2−3、1−4 の3本（無向）'),
+        text: '辺の入力を、頂点ごとの「隣の頂点のリスト」へ変換する。最初は全員空。' },
+      { html: stage(1) + readout('辺 1−2 を入れる：1のリストに2、2のリストに1'),
+        text: '無向辺は両方向に入れる。片方向だけだと、2から1へ辿れなくなる。' },
+      { html: stage(2) + readout('辺 2−3 を入れる'),
+        text: '同じ手順で2本目も両方向へ。' },
+      { html: stage(3) + readout('辺 1−4 を入れて完成　要素数は辺3本 × 2 = 6個'),
+        text: '完成。頂点1から辿ると 1→2→3 と 1→4 で全頂点に到達できることが、この形からすぐ読める。BFS・DFSはこの形を前提に動く。' }
+    ];
+  }
+
+  /* 8 BFS */
+  function demoBfs(){
+    var grid = ['S..#', '.#..', '.#.#', '...G'];
+    var dist = [[0,1,2,-1],[1,-1,3,4],[2,-1,4,-1],[3,4,5,6]];
+    function render(upto){
+      var rows = grid.map(function(line, r){
+        return line.split('').map(function(ch, c){
+          if(ch === '#') return '#';
+          if(dist[r][c] >= 0 && dist[r][c] <= upto) return String(dist[r][c]);
+          return ch === 'S' || ch === 'G' ? ch : '·';
+        });
+      });
+      return boardHtml(rows, 4, function(r, c, v){
+        if(grid[r][c] === '#') return ' bomb';
+        if(dist[r][c] === upto && upto > 0) return ' cur';
+        if(dist[r][c] >= 0 && dist[r][c] < upto) return ' path';
+        return '';
+      });
+    }
+    return [
+      { html: render(0) + readout('SからGまでの最少手数を、近い順に広げて求める'),
+        text: '盤面のマスを頂点とみなす。スタートSの距離は0。キューに入れた時点で訪問済みにする。' },
+      { html: render(1) + readout('1手で到達できるマスに距離1を付ける'),
+        text: 'Sの隣は右と下の2マスで、両方に距離1が付く。近い順に広がるのがBFS。' },
+      { html: render(3) + readout('距離2、3と層ごとに広がる'),
+        text: '壁（#）を避けて、距離の小さい層から順に確定していく。' },
+      { html: render(6) + readout('Gの距離 = 6　→　最少手数は6手'),
+        text: 'Gに最初に到達した手数がそのまま最少手数。到達できないマスがあれば、距離は−1のまま残る。' }
+    ];
+  }
+
+  /* 9 DFS */
+  function demoDfs(){
+    var grid = ['##.#', '.#..', '#.##'];
+    var comp = [[1,1,0,2],[0,1,0,0],[3,0,4,4]];
+    function render(upto){
+      var rows = grid.map(function(line, r){
+        return line.split('').map(function(ch, c){
+          if(ch === '.') return '·';
+          return comp[r][c] <= upto ? String(comp[r][c]) : '#';
+        });
+      });
+      return boardHtml(rows, 4, function(r, c, v){
+        if(grid[r][c] === '.') return '';
+        if(comp[r][c] === upto) return ' cur';
+        if(comp[r][c] < upto) return ' path';
+        return ' bomb';
+      });
+    }
+    return [
+      { html: render(0) + readout('#が陸、.が海　上下左右でつながる陸の塊（島）を数える'),
+        text: '未訪問の陸を見つけたら、そこからDFSでつながる陸を全部塗り潰して島1個と数える。' },
+      { html: render(1) + readout('左上の陸から潜る：3マスが1つの島'),
+        text: '左上の#から奥まで潜ると、右と下の#までつながっている。訪問済みは入った直後に付ける。' },
+      { html: render(2) + readout('右上の#は未訪問　→　2つ目の島'),
+        text: '全マスを見直して、未訪問の陸があれば新しい島。右上の1マスが2つ目。' },
+      { html: render(4) + readout('左下と右下もそれぞれ島　→　合計4個'),
+        text: '島は全部で4個。最短手数は要らず「全部たどれば十分」な問題がDFSの担当。' }
+    ];
+  }
+
+  /* 10 キューとスタック */
+  function demoQueue(){
+    function row(label, arr, cls){
+      return cellsRow(label, arr.map(function(v){ return { v: v, cls: cls || '' }; }));
+    }
+    return [
+      { html: row('入れる順', [1,2,3]) + readout('1、2、3 の順に入れて、全部取り出す'),
+        text: '同じ入れ方でも、キューとスタックでは取り出す順序が逆になる。' },
+      { html: row('キュー', [1,2,3], 'hit') + readout('キュー（先入れ先出し）：取り出す順は 1 → 2 → 3'),
+        text: '先に入れた1が先に出る。BFSが「近い順」に広がるのはこの性質による。' },
+      { html: row('スタック', [3,2,1], 'on') + readout('スタック（後入れ先出し）：取り出す順は 3 → 2 → 1'),
+        text: '最後に入れた3が先に出る。再帰DFSが奥まで潜るのはこの性質による。括弧判定もスタック。' },
+      { html: readout('括弧列 "(()())"：開きを積み、閉じで取り出す　→　最後に空なら正しい'),
+        text: '閉じが来たのにスタックが空なら不正。全部処理した後に空であることまで含めて判定する。' }
+    ];
+  }
+
+  /* 11 いもす法 */
+  function demoImos(){
+    function row(label, arr, hi){
+      return cellsRow(label, arr.map(function(v, i){
+        return { v: v, sub: '点' + i, cls: hi && hi.indexOf(i) >= 0 ? 'on' : '' };
+      }));
+    }
+    return [
+      { html: row('値', [0,0,0,0,0]) + readout('区間 [0,2] と [1,4] にそれぞれ+1する（点0〜4）'),
+        text: '区間を1点ずつ塗る代わりに、両端だけに差分を記録する。' },
+      { html: row('diff', [1,0,0,-1,0], [0,3]) + readout('区間 [0,2]：diff[0] += 1、diff[3] −= 1（終点の次）'),
+        text: '−1は終点2ではなく、その次の3に置く。ここを間違えると効果が1つ手前で切れる。' },
+      { html: row('diff', [1,1,0,-1,0], [1]) + readout('区間 [1,4]：diff[1] += 1、diff[5] −= 1（配列の外側に確保）'),
+        text: '終点の次が点5になるので、配列はN+1以上確保しておく。' },
+      { html: row('累積', [1,2,2,1,1]) + readout('diffを左から累積すると各点の値になる：1, 2, 2, 1, 1'),
+        text: '記録は区間ごとに2回、最後に累積1回。区間加算Q回でも O(N + Q) で終わる。' }
+    ];
+  }
+
+  /* 12 2次元累積和 */
+  function demoPrefix2d(){
+    var S = [[0,0,0,0],[0,1,3,6],[0,5,12,21],[0,12,27,45]];
+    function render(hi){
+      return boardHtml(S.map(function(r){ return r.map(String); }), 4, function(r, c){
+        return hi && hi.some(function(p){ return p[0] === r && p[1] === c; }) ? ' cur' : '';
+      });
+    }
+    return [
+      { html: readout('盤面 [[1,2,3],[4,5,6],[7,8,9]]　右下2×2（5,6,8,9）の合計を求める'),
+        text: 'まず「左上からi行×j列の合計」の表Sを作る。先頭に0の行・列を足すと端の処理が消える。' },
+      { html: render(null) + readout('S[3][3] = 45 は全体の合計'),
+        text: '表ができれば、長方形の和は4つの角の足し引きで出る。' },
+      { html: render([[3,3],[1,3]]) + readout('45 − S[1][3](=6) = 39　上の1行分を引いた'),
+        text: '全体から、長方形より上の帯を引く。' },
+      { html: render([[3,3],[1,3],[3,1],[1,1]]) + readout('45 − 6 − 12 + 1 = 28　左の帯を引き、左上を足し戻す'),
+        text: '左の帯も引くと左上が二重に引かれるので、S[1][1] = 1 を足し戻す。答えは28で、5+6+8+9と一致する。' }
+    ];
+  }
+
+  /* 13 priority_queue */
+  function demoHeap(){
+    function row(arr){
+      var mx = Math.max.apply(null, arr);
+      return cellsRow('集合', arr.map(function(v){ return { v: v, cls: v === mx ? 'on' : '' }; }));
+    }
+    return [
+      { html: row([5,1,8,3]) + readout('値段 [5, 1, 8, 3]　いちばん高い商品を半額にする割引券を2回使う'),
+        text: '「今の最大」を取り出して、値を変えて戻す、を繰り返す。毎回ソートし直す代わりにヒープを使う。' },
+      { html: row([5,1,4,3]) + readout('1回目：最大の8を取り出して4にして戻す　合計 17 → 13'),
+        text: '取り出しも追加も O(log N)。集合の中身は {5, 1, 4, 3} になった。' },
+      { html: row([2,1,4,3]) + readout('2回目：今の最大は5　取り出して2にして戻す　合計 13 → 10'),
+        text: '2回目の対象は、1回目で下がった8ではなく元の5。「今の最大」を毎回取り直す必要があるのがヒープの出番。' },
+      { html: readout('答え：合計 = 10'),
+        text: 'C++のpriority_queueは最大、Pythonのheapqは最小が取り出される。逆が要る場合は符号を反転する。' }
+    ];
+  }
+
+  /* 14 Union-Find */
+  function demoUnionFind(){
+    return [
+      { html: readout('{1} {2} {3} {4} {5}　最初は全員別グループ'),
+        text: '各頂点が自分のグループの代表（根）になっている状態から始める。' },
+      { html: readout('合体(1, 2)　→　{1,2} {3} {4} {5}'),
+        text: '小さい木を大きい木の下に付ける（union by size）。' },
+      { html: readout('合体(3, 4)　→　{1,2} {3,4} {5}'),
+        text: '別のグループ同士の合体も同じ手順。' },
+      { html: readout('合体(2, 3)　→　{1,2,3,4} {5}'),
+        text: '2の根と3の根を合体すると、4頂点が1つのグループになる。辿った頂点は根に直接つなぎ直す（経路圧縮）。' },
+      { html: readout('1と4は同じグループ？ → Yes　　1と5は？ → No'),
+        text: '同一判定は「根が同じか」を見るだけ。合体と判定を交互に何度繰り返しても、ほぼ定数時間で済む。' }
+    ];
+  }
+
+  /* 15 篩 */
+  function demoSieve(){
+    var nums = [];
+    for(var i = 2; i <= 20; i++) nums.push(i);
+    function render(eliminated){
+      return cellsRow('', nums.map(function(v){
+        var dead = eliminated.some(function(p){ return v > p && v % p === 0; });
+        var isP = eliminated.indexOf(v) >= 0;
+        return { v: dead ? '×' : v, sub: dead ? String(v) : '', cls: dead ? 'dim' : isP ? 'hit' : '' };
+      }));
+    }
+    return [
+      { html: render([]) + readout('2〜20の中から素数を全部残す'),
+        text: '小さい素数から順に、その倍数を消していく。残った数が素数。' },
+      { html: render([2]) + readout('2の倍数（4, 6, 8, …, 20）を消す'),
+        text: '2は素数として残し、2より大きい偶数を全部消す。' },
+      { html: render([2,3]) + readout('3の倍数（9, 15）を消す　6, 12, 18は消し済み'),
+        text: '消し始めは p×p からでよい。それより小さい倍数は、より小さい素数で消えている。' },
+      { html: render([2,3,5,7]) + readout('残った数：2, 3, 5, 7, 11, 13, 17, 19（8個）'),
+        text: '√20 ≈ 4.5 までの素数で消し終えれば十分。範囲内の素数を全部要る問題では、この表を先に作る。' }
+    ];
+  }
+
+  /* 16 GCD/LCM */
+  function demoGcdLcm(){
+    var lines = [];
+    function stage(line){ lines.push(line); return readout(lines.join('<br>')); }
+    return [
+      { html: stage('gcd(48, 18) を求める'),
+        text: 'ユークリッドの互除法：gcd(a, b) = gcd(b, aをbで割った余り) を繰り返す。' },
+      { html: stage('48 = 18×2 + 12　→　gcd(18, 12)'),
+        text: '余り12に置き換えても最大公約数は変わらない。' },
+      { html: stage('18 = 12×1 + 6　→　gcd(12, 6)'),
+        text: '値が急速に小さくなるので、割り算の回数は O(log min(a, b)) で済む。' },
+      { html: stage('12 = 6×2 + 0　→　gcd = 6'),
+        text: '余りが0になったときの割る数6が答え。' },
+      { html: stage('lcm(48, 18) = 48 / 6 × 18 = 144'),
+        text: '最小公倍数は先に割ってから掛ける。48×18を先に計算すると、大きな数ではオーバーフローしやすい。' }
+    ];
+  }
+
+  /* 17 素因数分解 */
+  function demoFactorize(){
+    return [
+      { html: readout('360 を素因数分解する'),
+        text: '小さい素数から順に、割り切れる間だけ割っていく。' },
+      { html: readout('360 → 180 → 90 → 45　2で3回割れた（2³）'),
+        text: '45は奇数なので、2ではもう割れない。指数は3。' },
+      { html: readout('45 → 15 → 5　3で2回割れた（3²）'),
+        text: '残りは5。割る範囲は残りの平方根まででよい。' },
+      { html: readout('残り5は1より大きい　→　素因数5¹　　360 = 2³ × 3² × 5'),
+        text: '割り終えて残った1より大きい数は、それ自体が素因数。数え落としやすい所。' },
+      { html: readout('約数の個数 = (3+1)(2+1)(1+1) = 24個'),
+        text: '指数の組が分かれば、約数の個数や平方数判定（全指数が偶数か）が機械的に出る。' }
+    ];
+  }
+
+  /* 18 約数の列挙 */
+  function demoDivisors(){
+    var steps = [{ html: readout('36の約数を全部集める　d = 1〜6（√36）まで試す'),
+      text: 'dが約数なら36/dも約数。ペアで集めれば、√36まで試すだけで全部そろう。' }];
+    var found = [];
+    for(var d = 1; d <= 6; d++){
+      if(36 % d === 0){
+        found.push(d);
+        if(d !== 36 / d) found.push(36 / d);
+        steps.push({ html: readout('d = ' + d + ' は割り切れる　→　約数 ' + d +
+                                     (d === 36 / d ? '（相方は自分自身、1個だけ）' : ' と相方 ' + (36 / d)) +
+                                     ' を追加'),
+          text: d === 36 / d ? '平方数では√Nの相方が自分自身になる。二重に数えない。'
+                            : '小さい約数と大きい相方をペアで追加する。' });
+      } else {
+        steps.push({ html: readout('d = ' + d + ' は割り切れない　→　何も追加しない'),
+          text: '36を' + d + 'で割ると余りが出るので、' + d + 'は約数ではない。' });
+      }
+    }
+    found.sort(function(x, y){ return x - y; });
+    steps.push({ html: readout('約数：' + found.join(', ') + '（9個）'),
+      text: '集めた約数を並べ替えると9個。素因数分解 36 = 2²×3² から (2+1)(2+1) = 9 とも一致する。' });
+    return steps;
+  }
+
+  /* 19 mod */
+  function demoMod(){
+    return [
+      { html: readout('MOD = 10 として (7 + 8) × 6 − 5 の余りを求める'),
+        text: '足し算・引き算・掛け算は、途中で余りを取っても最終結果の余りは変わらない。' },
+      { html: readout('7 + 8 = 15　→　15 % 10 = 5'),
+        text: 'まず足して、余りを取って数を小さく保つ。' },
+      { html: readout('5 × 6 = 30　→　30 % 10 = 0'),
+        text: '掛け算の後も余りを取る。MODが10⁹級なら積は約10¹⁸になるので、long longで受ける。' },
+      { html: readout('0 − 5 = −5　→　MODを足して 5'),
+        text: '引き算で負になったらMODを足して戻す。答えの余りは5で、そのまま計算した85の余りと一致する。' },
+      { html: readout('割り算はそのままできない（逆元が要る：緑色）'),
+        text: '余りの世界での割り算には逆元が必要。割り算が出てきたら、まず掛け算に直せないか考える。' }
+    ];
+  }
+
+  /* 20 マンハッタン距離 */
+  function demoManhattan(){
+    var W = 6, H = 6, A = [1,2], B = [4,5];
+    var path = [[2,2],[3,2],[4,2],[4,3],[4,4]];
+    function render(showPath){
+      var rows = [];
+      for(var y = H - 1; y >= 0; y--){
+        var row = [];
+        for(var x = 0; x < W; x++){
+          var v = '·';
+          if(x === A[0] && y === A[1]) v = 'A';
+          if(x === B[0] && y === B[1]) v = 'B';
+          row.push(v);
+        }
+        rows.push(row);
+      }
+      return boardHtml(rows, W, function(r, c){
+        var x = c, y = H - 1 - r;
+        if((x === A[0] && y === A[1]) || (x === B[0] && y === B[1])) return ' pt';
+        if(showPath && path.some(function(p){ return p[0] === x && p[1] === y; })) return ' path';
+        return '';
+      });
+    }
+    return [
+      { html: render(false) + readout('A = (1, 2)　B = (4, 5)　障害物なしの格子を移動する'),
+        text: '障害物がなければ、最少手数は探索なしで式で決まる。' },
+      { html: render(false) + readout('dx = |4 − 1| = 3　dy = |5 − 2| = 3'),
+        text: 'まず座標の差。絶対値を取るので向きは関係ない。' },
+      { html: render(true) + readout('マンハッタン距離 = 3 + 3 = 6'),
+        text: 'どの経路でも横3手＋縦3手の6手かかる。障害物がある盤面では式では決まらず、BFS（手法8）に戻る。' },
+      { html: render(true) + readout('ちょうど8回：距離6 ≤ 8、余り2は偶数　→　到達できる'),
+        text: '余った手数は行って戻る往復で消費できる。ちょうど7回なら余り1が奇数で到達できない。' }
+    ];
+  }
+
+  var DEMOS = {
+    bit: demoBit, perm: demoPerm, binary: demoBinary, twopointer: demoTwoPointer,
+    interval: demoInterval, knapsack: demoKnapsack, adjacency: demoAdjacency,
+    bfs: demoBfs, dfs: demoDfs, queue: demoQueue, imos: demoImos,
+    prefix2d: demoPrefix2d, heap: demoHeap, unionfind: demoUnionFind,
+    sieve: demoSieve, gcdlcm: demoGcdLcm, factorize: demoFactorize,
+    divisors: demoDivisors, mod: demoMod, manhattan: demoManhattan
+  };
+
+  document.querySelectorAll('.demo[data-demo]').forEach(function(box){
+    var steps = DEMOS[box.getAttribute('data-demo')]();
+    var stage = box.querySelector('.stage');
+    var caption = box.querySelector('.caption');
+    var count = box.querySelector('.step-count');
+    var prev = box.querySelector('.prev');
+    var next = box.querySelector('.next');
+    var idx = 0;
+    function render(){
+      stage.innerHTML = steps[idx].html;
+      caption.textContent = steps[idx].text;
+      count.textContent = (idx + 1) + ' / ' + steps.length;
+      prev.disabled = idx === 0;
+      next.disabled = idx === steps.length - 1;
+      next.textContent = idx === steps.length - 1 ? 'おわり' : '進む →';
+    }
+    prev.addEventListener('click', function(){ if(idx > 0){ idx--; render(); } });
+    next.addEventListener('click', function(){ if(idx < steps.length - 1){ idx++; render(); } });
+    box.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' && idx < steps.length - 1){ e.preventDefault(); idx++; render(); }
+      if(e.key === 'ArrowLeft' && idx > 0){ e.preventDefault(); idx--; render(); }
     });
     render();
   });
