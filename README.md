@@ -1,1 +1,8 @@
-# atcoder-algorithm-site
+# ゼロからレッドコーダーへの学習計画
+
+AtCoderのレーティング色（灰・茶・緑・水・青・黄・橙・赤）ごとに、そのランクに必要なアルゴリズムを9分類（列挙・探索／貪欲法／動的計画法／グラフ・木／データ構造／文字列／数学／幾何／ヒューリスティクス・乱択）に整理し、例題を通して学べる勉強サイトです。
+
+- トップ: `zerokararetudokodahenoxue-xi-ji-hua/`
+- 色別ページ: `hui-se-koda/`（灰）、`cha-se-koda/`（茶）、`lu-se-koda/`（緑）、`shui-se-koda/`（水）、`qing-se-koda/`（青）、`huang-se-koda/`（黄）、`cheng-se-koda/`（橙）、`chi-se-koda/`（赤）
+
+各ページは単一のHTMLファイルで、進捗はページごとの進捗コード（ページによってはブラウザ保存）で持ち運べます。
